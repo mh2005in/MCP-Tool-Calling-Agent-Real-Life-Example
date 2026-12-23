@@ -47,7 +47,7 @@ Every endpoint path goes in `API_ENDPOINTS`. Never inline a path string in a com
 ### Backend contract
 
 - The frontend reaches the API **same-origin via the nginx `/api` proxy** — never a published host port, never `localhost`.
-- APIs live under `/api/v1/...`. Three backend controllers currently mis-resolve to `/api/api/…` (`DR-04`) — if a call 404s against one of those, that is the backend bug, not yours. Report it.
+- APIs live under `/api/v1/...`. If a call 404s because the backend route is wrong, that is the backend bug, not yours. Report it.
 
 ### Components
 
@@ -106,7 +106,7 @@ authoritative**. Never treat client-side validation as the control.
 | A build or tooling quirk you hit | `.claude/memory/<slug>.md` |
 | What shipped, what was deferred | `.claude/progress/slice-<REQ-ID>-<YYYY-MM-DD>.md` |
 | The change entry | `.claude/change.log.md` |
-| A backend route that 404s because of `DR-04` | report it — do not work around it |
+| A backend route that 404s | report it — do not work around it |
 
 **Check [`.claude/memory/`](../memory/) first** for known quirks, and read the requirement's detail in
 [`.claude/requirements/`](../requirements/) if it has a file.

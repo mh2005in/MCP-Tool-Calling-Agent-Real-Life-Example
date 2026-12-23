@@ -68,7 +68,7 @@ Full breakdown: [`plan/phase-0.5-drift.md`](plan/phase-0.5-drift.md).
 | 1 | **Config hygiene, one slice.** Move `show-sql`/`format_sql` to dev-only; remove the insecure DB-password fallback from **both** profiles; delete the stale MCP-API-key comment | `DR-08`, `DR-09`, `DR-12`, `DR-13` | `backend-feature`, `security-reviewer` |
 | 1 | **Routing + CORS.** Move the three `/api/api/…` controllers under `/v1/**`; consolidate CORS to the global config and drop 9 × `@CrossOrigin`; update the frontend `API_ENDPOINTS` in the same change | `DR-04`, `DR-06` | `backend-feature`, `frontend-feature` |
 | 1 | Remove `length = 15` from the three number columns; confirm the generated-column definitions still hold | `DR-03` | `db-migration`, `backend-feature` |
-| 2 | **Party-portal token lifecycle** — expiry, revocation, rotation; mask the token in every response | `DR-05` | `backend-feature`, `security-reviewer` |
+| 2 | **Party-portal token lifecycle** — expiry, revocation, rotation; mask the token in every response. **Done 2026-12-23** | `DR-05` | `backend-feature`, `security-reviewer` |
 | 2 | Pagination on every list and search endpoint, backend and frontend | `DR-07` | `backend-feature`, `frontend-feature` |
 | 3 | Seed the missing PNP checklist templates to parity, each carrying `sourceUrl` and `lastReviewedDate` | `DR-02` | `db-migration` |
 | 3–5 | **Test foundation** — the Section 4.1 §9 test plan, regression coverage for every `BL-*` claim, characterisation tests for the nine newly-confirmed `F41-*` items, and the first frontend specs. **The largest item in the phase** | `DR-10`, `DR-14` | `test-author` |

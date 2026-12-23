@@ -3,18 +3,21 @@ package com.immiauto.service;
 import java.util.UUID;
 
 import com.immiauto.dto.ChecklistItemDto;
-import com.immiauto.dto.ClientChecklistResponse;
+import com.immiauto.dto.DocumentDto;
 import com.immiauto.entity.ChecklistItem;
 import com.immiauto.entity.ImmigrationCase;
 import com.immiauto.enums.DocumentStatus;
 import com.immiauto.mapper.ChecklistItemMapper;
 import com.immiauto.repository.CaseRepository;
 import com.immiauto.repository.ChecklistItemRepository;
+import com.immiauto.repository.DocumentRepository;
 import jakarta.persistence.EntityNotFoundException;
 import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
+import org.springframework.web.multipart.MultipartFile;
 
+import java.io.IOException;
 import java.util.List;
 import java.util.stream.Collectors;
 
@@ -24,6 +27,8 @@ public class ChecklistService {
 
     private final ChecklistItemRepository checklistItemRepository;
     private final CaseRepository caseRepository;
+    private final DocumentRepository documentRepository;
+    private final DocumentService documentService;
     private final ChecklistItemMapper checklistItemMapper;
 
     @Transactional
@@ -70,18 +75,17 @@ public class ChecklistService {
         checklistItemRepository.deleteById(itemId);
     }
 
-    @Transactional(readOnly = true)
-    public ClientChecklistResponse getClientChecklist(UUID caseId) {
-        List<ChecklistItemDto> items = getChecklistForCase(caseId);
-        long total = items.size();
-        long completed = items.stream().filter(i -> i.getStatus() == DocumentStatus.ACCEPTED).count();
-        long missing = items.stream().filter(i -> i.getStatus() == DocumentStatus.NOT_UPLOADED).count();
-
-        return ClientChecklistResponse.builder()
-                .items(items)
-                .totalItems(total)
-                .completedItems(completed)
-                .missingItems(missing)
-                .build();
+    /** Stores a file sent through a portal link against its item. An accepted document can't be replaced. */
+    @Transactional
+    public DocumentDto attachUpload(ChecklistItem item, MultipartFile file) throws IOException {
+        if (item.getStatus() == DocumentStatus.ACCEPTED) {
+            throw new IllegalArgumentException("This document has already been accepted");
+        }
+        DocumentDto document = documentService.uploadDocument(
+                item.getImmigrationCase().getId(), file, item.getCategory(), item.getDocumentName());
+        item.setLinkedDocument(documentRepository.getReferenceById(document.getId()));
+        item.setStatus(DocumentStatus.UPLOADED);
+        checklistItemRepository.save(item);
+        return document;
     }
 }

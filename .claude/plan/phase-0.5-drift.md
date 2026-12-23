@@ -18,9 +18,9 @@ files would mean four rebuild-and-verify cycles for one edit's worth of change.
 | # | Requirements | Slice | Depends on | Agent(s) | Status |
 | --- | --- | --- | --- | --- | --- |
 | 1 | `DR-08`, `DR-09`, `DR-12`, `DR-13` | **Config hygiene** — SQL logging off in the main profile; DB-password fallback removed from **both** profiles; stale MCP-API-key comment deleted | — | `backend-feature`, `security-reviewer` | ⬜ |
-| 2 | `DR-04`, `DR-06` | **Routing + CORS** — three controllers moved under `/v1/**`; CORS consolidated to `CorsConfig`, 9 × `@CrossOrigin` removed; frontend `API_ENDPOINTS` updated in the same change | — | `backend-feature`, `frontend-feature` | ⬜ |
+| 2 | `DR-04`, `DR-06` | **Routing + CORS** — three controllers moved under `/v1/**`; CORS consolidated to `CorsConfig`, 9 × `@CrossOrigin` removed; frontend `API_ENDPOINTS` updated in the same change. `DR-04` done 2026-12-23; `DR-06` remains | — | `backend-feature`, `frontend-feature` | 🟡 |
 | 3 | `DR-03` | **Length constraints** — drop `length = 15` from the three number columns; confirm the generated-column definitions still hold | — | `db-migration`, `backend-feature` | ⬜ |
-| 4 | `DR-05` | **Party-portal token lifecycle** — expiry, revocation, rotation; token masked in every response | 1 | `backend-feature`, `security-reviewer` | ⬜ |
+| 4 | `DR-05` | **Party-portal token lifecycle** — expiry, revocation, rotation; token masked in every response. Done 2026-12-23 | 1 | `backend-feature`, `security-reviewer` | ✅ |
 | 5 | `DR-07` | **Pagination** — `Pageable` on every list and search endpoint, bounded default page size, SPA paginates | 2 | `backend-feature`, `frontend-feature` | ⬜ |
 | 6 | `DR-02` | **PNP seed parity** — PNP checklist templates seeded to match the other ten types, each with `sourceUrl` and `lastReviewedDate` | — | `db-migration` | ⬜ |
 | 7 | `DR-10`, `DR-14` | **Test foundation** — the largest item in the phase. See [`../qa/DR-10-test-foundation.md`](../qa/DR-10-test-foundation.md) | runs alongside 1–6 | `test-author` | ⬜ |

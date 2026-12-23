@@ -42,9 +42,13 @@ export interface ChecklistTemplate {
   approvedDate?: string;
 }
 
+/** A checklist item as the client sees it: no ids beyond its own, and no consultant review note. */
+export type ClientChecklistItem =
+  Omit<ChecklistItem, 'id' | 'caseId' | 'linkedDocumentId' | 'consultantReviewNote'> & { id: string };
+
 export interface ClientChecklistResponse {
   disclaimer: string;
-  items: ChecklistItem[];
+  items: ClientChecklistItem[];
   totalItems: number;
   completedItems: number;
   missingItems: number;

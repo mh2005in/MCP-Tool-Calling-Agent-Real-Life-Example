@@ -1,36 +1,32 @@
 import { Component, OnInit } from '@angular/core';
 import { CommonModule } from '@angular/common';
-import { FormsModule } from '@angular/forms';
+import { HttpErrorResponse } from '@angular/common/http';
 import { ActivatedRoute } from '@angular/router';
 import { ApiService } from '../../../core/services/api.service';
-import { PartyProfile } from '../../../core/models/party.model';
-import { ChecklistItem, DocumentStatus } from '../../../core/models/checklist.model';
+import { PartyPortal, PartyPortalItem } from '../../../core/models/party.model';
+import { DocumentStatus } from '../../../core/models/checklist.model';
 
 interface TaskGroup {
   category: string;
-  items: ChecklistItem[];
+  items: PartyPortalItem[];
   completedCount: number;
 }
-
-const partyCategories: Record<string, string[]> = {
-  HOST: ['Host Documents', 'Invitation', 'Host Status', 'Host Financial'],
-  SPONSOR: ['Sponsor Identity', 'Sponsor Financial', 'Sponsor Status', 'Sponsor Documents'],
-  EMPLOYER: ['LMIA', 'Business Documents', 'Job Offer', 'Employer Documents', 'Recruitment']
-};
 
 @Component({
   selector: 'app-party-task-view',
   standalone: true,
-  imports: [CommonModule, FormsModule],
+  imports: [CommonModule],
   templateUrl: './party-task-view.component.html',
   styleUrls: ['./party-task-view.component.css']
 })
 export class PartyTaskViewComponent implements OnInit {
-  party: PartyProfile | null = null;
-  allItems: ChecklistItem[] = [];
+  party: PartyPortal | null = null;
   taskGroups: TaskGroup[] = [];
   loading = true;
   error = '';
+  uploadingItemId = '';
+  uploadErrorItemId = '';
+  uploadError = '';
 
   private token = '';
 
@@ -44,42 +40,23 @@ export class PartyTaskViewComponent implements OnInit {
   private loadPortal() {
     this.loading = true;
     this.api.getPortalByToken(this.token).subscribe({
-      next: (profile) => {
-        this.party = profile;
-        this.loadChecklist(profile.caseId);
+      next: (portal) => {
+        this.party = portal;
+        this.groupItems();
+        this.loading = false;
       },
-      error: () => {
-        this.error = 'Invalid or expired portal link. Please contact your immigration consultant.';
+      error: (err: HttpErrorResponse) => {
+        this.error = err.status === 403
+          ? 'This link is invalid or has expired. Please ask your immigration consultant for a new one.'
+          : 'Unable to load your documents. Please try again later.';
         this.loading = false;
       }
     });
   }
 
-  private loadChecklist(caseId: string) {
-    this.api.getChecklist(caseId).subscribe({
-      next: (items) => {
-        this.allItems = items;
-        this.filterAndGroup();
-        this.loading = false;
-      },
-      error: () => {
-        this.error = 'Unable to load tasks. Please try again later.';
-        this.loading = false;
-      }
-    });
-  }
-
-  private filterAndGroup() {
-    if (!this.party) return;
-
-    const relevantCategories = partyCategories[this.party.partyType] || [];
-    const filtered = this.allItems.filter(item => {
-      const cat = (item.category || '').toLowerCase();
-      return relevantCategories.some(rc => cat.toLowerCase().includes(rc.toLowerCase()));
-    });
-
-    const map = new Map<string, ChecklistItem[]>();
-    for (const item of filtered) {
+  private groupItems() {
+    const map = new Map<string, PartyPortalItem[]>();
+    for (const item of this.party?.items ?? []) {
       const cat = item.category || 'Other';
       if (!map.has(cat)) map.set(cat, []);
       map.get(cat)!.push(item);
@@ -172,13 +149,27 @@ export class PartyTaskViewComponent implements OnInit {
     return map[status] || status;
   }
 
-  onFileSelected(event: Event, item: ChecklistItem) {
+  onFileSelected(event: Event, item: PartyPortalItem) {
     const input = event.target as HTMLInputElement;
-    if (!input.files?.length || !this.party) return;
-    const file = input.files[0];
-    this.api.uploadDocument(this.party.caseId, file, item.category, item.documentName).subscribe({
-      next: () => this.loadChecklist(this.party!.caseId),
-      error: () => { /* upload error handling */ }
+    const file = input.files?.[0];
+    input.value = ''; // so picking the same file again after an error still fires a change
+    if (!file || !this.party || this.uploadingItemId) return;
+
+    this.uploadErrorItemId = '';
+    this.uploadingItemId = item.id;
+    this.api.uploadPortalDocument(this.token, item.id, file).subscribe({
+      next: (updated) => {
+        this.party!.items = this.party!.items.map(i => i.id === updated.id ? updated : i);
+        this.groupItems();
+        this.uploadingItemId = '';
+      },
+      error: (err: HttpErrorResponse) => {
+        this.uploadError = err.status === 400 || err.status === 403
+          ? err.error?.message
+          : 'Upload failed. Please try again.';
+        this.uploadErrorItemId = item.id;
+        this.uploadingItemId = '';
+      }
     });
   }
 }

@@ -30,7 +30,6 @@ public final class ApiPaths {
     public static final String CHECKLIST_MISSING = "/missing/{caseId}";
     public static final String CHECKLIST_UPDATE_STATUS = "/update/items/status/{caseId}/{itemId}";
     public static final String CHECKLIST_DELETE = "/delete/items/{itemId}";
-    public static final String CHECKLIST_CLIENT_VIEW = "/client/{caseId}";
     
     public static final String DOCUMENTS_CONTROLLER = API_VERSION + "/document";
     public static final String DOCUMENTS_UPLOAD = "/upload/{caseId}";
@@ -113,4 +112,16 @@ public final class ApiPaths {
     public static final String MCP_SEARCH_BY_CONSULTANT_NUMBER = "/search/consultant-number";
 
     public static final String MCP_AUDIT = "/audit";
+
+    public static final String WORKFLOW_CONTROLLER = API_VERSION + "/cases/{caseId}";
+
+    public static final String PARTIES_BY_CASE = "/cases/{caseId}/parties";
+    public static final String PARTY_BY_ID = "/parties/{partyId}";
+    public static final String PARTY_PORTAL_LINK = "/parties/{partyId}/portal-link";
+    public static final String CLIENT_LINK = "/cases/{caseId}/client-link";
+    public static final String CLIENT_PORTAL_BY_TOKEN = "/client-portal/{token}";
+    public static final String CLIENT_PORTAL_ITEM_UPLOAD = "/client-portal/{token}/items/{itemId}/documents";
+    public static final String CLIENT_PORTAL_UPLOAD = "/client-portal/{token}/documents";
+    public static final String PORTAL_BY_TOKEN = "/portal/{token}";
+    public static final String PORTAL_ITEM_UPLOAD = "/portal/{token}/items/{itemId}/documents";
 }

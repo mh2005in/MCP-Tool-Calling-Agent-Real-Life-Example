@@ -4,6 +4,7 @@ import com.immiauto.enums.ApplicantRole;
 import com.immiauto.enums.CaseStatus;
 import com.immiauto.enums.CaseSubtype;
 import com.immiauto.enums.LeadStatus;
+import com.immiauto.enums.PortalLinkStatus;
 import com.immiauto.enums.ServiceType;
 import jakarta.persistence.*;
 import jakarta.validation.constraints.NotNull;
@@ -106,6 +107,13 @@ public class ImmigrationCase extends BaseEntity {
     @Column
     private boolean consultantSignedOff;
 
+    // --- Client portal link ---
+    @Embedded
+    @AttributeOverride(name = "tokenHash", column = @Column(name = "client_link_token_hash"))
+    @AttributeOverride(name = "expiresAt", column = @Column(name = "client_link_expires_at"))
+    @AttributeOverride(name = "revokedAt", column = @Column(name = "client_link_revoked_at"))
+    private PortalLink clientLink;
+
     @OneToMany(mappedBy = "immigrationCase", cascade = CascadeType.ALL, orphanRemoval = true)
     @Builder.Default
     private List<ChecklistItem> checklistItems = new ArrayList<>();
@@ -121,4 +129,8 @@ public class ImmigrationCase extends BaseEntity {
     @OneToMany(mappedBy = "immigrationCase", cascade = CascadeType.ALL, orphanRemoval = true)
     @Builder.Default
     private List<IntakeResponse> intakeResponses = new ArrayList<>();
+
+    public PortalLinkStatus getClientLinkStatus() {
+        return PortalLink.statusOf(clientLink);
+    }
 }

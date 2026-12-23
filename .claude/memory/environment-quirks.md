@@ -30,9 +30,8 @@ pdftotext -layout "<source>.pdf" "<target>.txt"
 ### Context path `/api` doubles up
 
 `server.servlet.context-path=/api`, so a controller mapping `@RequestMapping("/api")` resolves to
-`/api/api/…` — and escapes the `/v1/**` security matchers. Three controllers have this bug today
-(`DR-04`): `AutomationController`, `PartyPortalController`, `WorkflowController`. **Never copy that
-pattern** — use `ApiPaths` constants under `/v1`.
+`/api/api/…` — and escapes the `/v1/**` security matchers. Three controllers had this bug until
+2026-12-23 (`DR-04`). **Never reintroduce that pattern** — use `ApiPaths` constants under `/v1`.
 
 ### Services address each other by compose service name
 

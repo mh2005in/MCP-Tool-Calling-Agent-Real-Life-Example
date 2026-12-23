@@ -66,7 +66,6 @@ export const API_ENDPOINTS = {
   ADMIN_CASES_BY_CONSULTANT: (consultantId: string, targetId: string) => `${BASE}/consultants/${consultantId}/cases/admin/by-consultant/${targetId}`,
   ADMIN_CASE_BY_ID: (consultantId: string, caseId: string) => `${BASE}/consultants/${consultantId}/cases/get/${caseId}`,
 
-  CHECKLIST_CLIENT_VIEW: (caseId: string) => `${BASE}/checklist/client/${caseId}`,
 
   INTAKE_QUESTIONS: `${BASE}/intake/questions`,
   INTAKE_QUESTIONS_BY_SECTION: `${BASE}/intake/questions/section`,
@@ -95,7 +94,13 @@ export const API_ENDPOINTS = {
   PARTIES_GET: (caseId: string) => `${BASE}/cases/${caseId}/parties`,
   PARTY_UPDATE: (partyId: string) => `${BASE}/parties/${partyId}`,
   PARTY_DELETE: (partyId: string) => `${BASE}/parties/${partyId}`,
-  PORTAL_BY_TOKEN: (token: string) => `${BASE}/portal/${token}`,
+  PARTY_PORTAL_LINK: (partyId: string) => `${BASE}/parties/${partyId}/portal-link`,
+  CLIENT_LINK: (caseId: string) => `${BASE}/cases/${caseId}/client-link`,
+  CLIENT_PORTAL_BY_TOKEN: (token: string) => `${BASE}/client-portal/${encodeURIComponent(token)}`,
+  CLIENT_PORTAL_ITEM_UPLOAD: (token: string, itemId: string) => `${BASE}/client-portal/${encodeURIComponent(token)}/items/${itemId}/documents`,
+  CLIENT_PORTAL_UPLOAD: (token: string) => `${BASE}/client-portal/${encodeURIComponent(token)}/documents`,
+  PORTAL_BY_TOKEN: (token: string) => `${BASE}/portal/${encodeURIComponent(token)}`,
+  PORTAL_ITEM_UPLOAD: (token: string, itemId: string) => `${BASE}/portal/${encodeURIComponent(token)}/items/${itemId}/documents`,
 
   // Travel History
   TRAVEL_HISTORY: (caseId: string) => `${BASE}/cases/${caseId}/travel-history`,

@@ -12,6 +12,7 @@ public interface CaseMapper {
     @Mapping(source = "client.fullName", target = "clientName")
     @Mapping(source = "consultant.id", target = "consultantId")
     @Mapping(source = "consultant.fullName", target = "consultantName")
+    @Mapping(source = "clientLink.expiresAt", target = "clientLinkExpiresAt")
     @Mapping(target = "totalChecklistItems", ignore = true)
     @Mapping(target = "completedItems", ignore = true)
     @Mapping(target = "missingItems", ignore = true)

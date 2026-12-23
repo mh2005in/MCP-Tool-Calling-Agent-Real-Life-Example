@@ -118,6 +118,17 @@
 
 <!-- Checklist Tab -->
 <div *ngIf="activeTab === 'checklist'" class="tab-content">
+  <div class="tab-actions client-link-actions" *ngIf="caseData">
+    <span class="badge badge-sm badge-success" *ngIf="caseData.clientLinkStatus === 'ACTIVE'">Client link active until {{ caseData.clientLinkExpiresAt | date:'mediumDate' }}</span>
+    <span class="badge badge-sm badge-neutral" *ngIf="caseData.clientLinkStatus !== 'ACTIVE'">{{ caseData.clientLinkStatus === 'EXPIRED' ? 'Client link expired' : caseData.clientLinkStatus === 'REVOKED' ? 'Client link revoked' : 'No client link' }}</span>
+    <button class="btn btn-secondary btn-sm" (click)="issueClientLink()">
+      {{ caseData.clientLinkStatus === 'ACTIVE' ? 'Replace Client Link' : 'Create Client Link' }}
+    </button>
+    <button class="btn btn-secondary btn-sm" *ngIf="caseData.clientLinkStatus === 'ACTIVE'" (click)="revokeClientLink()">Revoke Client Link</button>
+  </div>
+  <div class="alert alert-error" role="alert" *ngIf="linkError">{{ linkError }}</div>
+  <ng-container *ngTemplateOutlet="issuedLinkPanel"></ng-container>
+
   <div class="tab-actions">
     <button class="btn btn-secondary btn-sm" (click)="showAddChecklist = !showAddChecklist">
       <span class="material-icons-outlined">add</span> Add Item
@@ -388,11 +399,14 @@
       </div>
     </div>
     <div class="form-inline-actions">
-      <label class="checkbox-label"><input type="checkbox" [(ngModel)]="newParty.portalEnabled"> Enable Portal Access</label>
       <button class="btn btn-primary btn-sm" (click)="addParty()">Add Party</button>
       <button class="btn btn-secondary btn-sm" (click)="showAddParty = false">Cancel</button>
     </div>
   </div>
+
+  <div class="alert alert-error" role="alert" *ngIf="linkError">{{ linkError }}</div>
+
+  <ng-container *ngTemplateOutlet="issuedLinkPanel"></ng-container>
 
   <div class="card" *ngIf="parties.length > 0">
     <div class="party-item" *ngFor="let p of parties">
@@ -407,9 +421,13 @@
         <span class="party-meta" *ngIf="p.relationship">{{ p.relationship }}</span>
       </div>
       <div class="party-badges">
-        <span class="badge badge-sm badge-success" *ngIf="p.portalEnabled">Portal Active</span>
-        <span class="badge badge-sm badge-neutral" *ngIf="!p.portalEnabled">No Portal</span>
+        <span class="badge badge-sm badge-success" *ngIf="hasActiveLink(p)">Link active until {{ p.linkExpiresAt | date:'mediumDate' }}</span>
+        <span class="badge badge-sm badge-neutral" *ngIf="!hasActiveLink(p)">{{ inactiveLinkLabel(p) }}</span>
       </div>
+      <button class="btn btn-secondary btn-sm" (click)="issuePartyLink(p)">
+        {{ hasActiveLink(p) ? 'Replace Link' : 'Create Link' }}
+      </button>
+      <button class="btn btn-secondary btn-sm" *ngIf="hasActiveLink(p)" (click)="revokePartyLink(p)">Revoke Link</button>
       <button class="btn-icon-sm" (click)="deleteParty(p.id)" title="Remove">
         <span class="material-icons-outlined">delete_outline</span>
       </button>
@@ -465,3 +483,16 @@
     <p>No alerts or issues</p>
   </div>
 </div>
+
+<!-- A new client or party link, shown once on the tab it was created from -->
+<ng-template #issuedLinkPanel>
+  <div class="card issued-link" *ngIf="issuedLink && issuedLink.tab === activeTab">
+    <label class="form-label" for="issued-link-url">Portal link for {{ issuedLink.recipient }}</label>
+    <div class="issued-link-row">
+      <input id="issued-link-url" class="form-control" readonly [value]="issuedLink.url">
+      <button class="btn btn-primary btn-sm" (click)="copyIssuedLink()">{{ linkCopied ? 'Copied' : 'Copy' }}</button>
+      <button class="btn btn-secondary btn-sm" (click)="issuedLink = null">Done</button>
+    </div>
+    <p class="party-meta">Copy this link now: it can't be shown again. Anyone with it can see this person's document list and upload files until {{ issuedLink.expiresAt | date:'mediumDate' }}.</p>
+  </div>
+</ng-template>

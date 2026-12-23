@@ -15,6 +15,7 @@ import java.util.UUID;
 @Repository
 public interface CaseRepository extends JpaRepository<ImmigrationCase, UUID> {
     Optional<ImmigrationCase> findByCaseNumber(String caseNumber);
+    Optional<ImmigrationCase> findByClientLinkTokenHash(String tokenHash);
     List<ImmigrationCase> findByConsultantId(UUID consultantId);
     List<ImmigrationCase> findByClientId(UUID clientId);
     List<ImmigrationCase> findByCaseStatus(CaseStatus status);

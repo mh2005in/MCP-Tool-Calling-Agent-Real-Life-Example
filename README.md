@@ -22,7 +22,8 @@ Immigration consultants spend a large share of their time on repetitive, error-p
 - **Form & package automation** — inspect and auto-fill official IMM AcroForm PDFs (pilot: IMM 5476) and assemble draft submission packages, using governed source forms.
 - **Reminders & expiry alerts** — reminders for outstanding items and alerts for expiring passports/permits.
 - **Dashboard & workflow** — consultant dashboard and workflow endpoints summarizing case progress.
-- **Party portal** — endpoints supporting party/applicant-facing interactions.
+- **Client checklist link** — the client opens a private link, with no login, to see their document checklist and upload files. Staff manage it from the case's Checklist tab, with the same rules as party links below.
+- **Party portal** — a sponsor, host, or employer opens a private link, with no login, to see and upload only the documents asked of them. Staff create, replace, and revoke links from the case's Parties tab; a link is shown once and expires (30 days by default).
 - **Audit logging** — actions are recorded for traceability.
 - **MCP server for AI assistants** — a Model Context Protocol server exposing safe, per-consultant tools: `list_clients`, `get_client`, `summarize_intake`, `classify_document`, `detect_missing_documents`, `check_inconsistencies`, `draft_reminder_email`, `extract_timeline`, `summarize_translation`, `get_case_overview`, `validate_output`, and case/client/consultant lookups. Calls are authenticated and audited.
 
@@ -110,7 +111,11 @@ docker compose down -v       # stop and wipe the database volume (re-runs DB ini
 ```
 
 ### Database initialization
-On a **fresh** Postgres volume, the scripts in [`docker/postgres/init/`](docker/postgres/init/) run automatically: [`00-init.sh`](docker/postgres/init/00-init.sh) creates the `immiauto_db` schema and applies the versioned `V1…Vn` scripts from `backend/src/main/resources/db/migration/postgresql/` (schema + seed data) in order, and [`01-keycloak-db.sh`](docker/postgres/init/01-keycloak-db.sh) creates a separate `keycloak` database for Keycloak's own storage. This only runs on an empty volume — to rebuild from scratch (app **and** Keycloak realm data), run `docker compose down -v` and bring the stack up again.
+On a **fresh** Postgres volume, the scripts in [`docker/postgres/init/`](docker/postgres/init/) run automatically: [`00-init.sh`](docker/postgres/init/00-init.sh) creates the `immiauto_db` schema and applies the versioned `V1…Vn` scripts from `backend/src/main/resources/db/migration/postgresql/` (schema + seed data) in order, and [`01-keycloak-db.sh`](docker/postgres/init/01-keycloak-db.sh) creates a separate `keycloak` database for Keycloak's own storage. This only runs on an empty volume — to rebuild from scratch (app **and** Keycloak realm data), run `docker compose down -v` and bring the stack up again. To keep existing data instead, apply only the new scripts by hand, in version order, for example:
+
+```bash
+docker compose exec -T postgres sh -c 'psql -v ON_ERROR_STOP=1 -1 -U "$POSTGRES_USER" -d "$POSTGRES_DB"' < backend/src/main/resources/db/migration/postgresql/V10__party_portal_link_lifecycle.sql
+```
 
 ### Authentication (Keycloak)
 On first start a small `realm-init` service renders [`docker/keycloak/realm-immiauto.json.template`](docker/keycloak/realm-immiauto.json.template) with `envsubst` (substituting `FRONTEND_PUBLIC_URL` into the redirect URIs / web origins) into a shared volume, and the `keycloak` service imports it. The realm defines the `immiauto` realm, three clients (`immiauto-frontend` public SPA, `immiauto-backend` API audience, `immiauto-mcp` service account), audience/role token mappers, and the demo user. The SPA logs in via Keycloak (Authorization Code + PKCE); the backend and MCP server validate the resulting tokens as OAuth2 resource servers. The MCP server authenticates its audit writes to the backend with a Keycloak **service-account** (client-credentials) token.
@@ -154,6 +159,7 @@ The stack ships a local chat assistant that can call the immigration MCP tools, 
 | `KEYCLOAK_ADMIN` / `KEYCLOAK_ADMIN_PASSWORD` | Keycloak initial admin credentials |
 | `OIDC_BACKEND_AUDIENCE` / `OIDC_MCP_AUDIENCE` / `*_VALIDATION` | Expected token audiences and whether to enforce them |
 | `MCP_CLIENT_ID` / `MCP_CLIENT_SECRET` | MCP service-account client for authenticated audit writes |
+| `PORTAL_LINK_VALIDITY_DAYS` | Days before a client or party portal link expires (default 30) |
 | `MAIL_USERNAME` / `MAIL_PASSWORD` | Optional SMTP credentials for reminder emails |
 
 **Derived automatically** (do not set by hand): `OIDC_ISSUER`, `OIDC_JWK_SET_URI`, `OIDC_TOKEN_ENDPOINT`, `CORS_ALLOWED_ORIGINS`, `MCP_AUDIT_URL`, `KC_HOSTNAME` — composed in `docker-compose.yml` from the base variables above.
@@ -225,7 +231,7 @@ winget install gitleaks
 
 [`.claude/status dashboard.md`](.claude/status%20dashboard.md) tracks 70 requirements against the code. Two things a new contributor should know up front:
 
-- **Test coverage is thin** — 6 Java test files for ~30 services and 17 controllers, plus 2 frontend ones (`npm run test:unit` in `frontend/`, Node 22.18+). Adding tests alongside your change is not optional here (CLAUDE.md §9).
+- **Test coverage is thin** — 9 Java test files for ~30 services and 17 controllers, plus 2 frontend ones (`npm run test:unit` in `frontend/`, Node 22.18+). Adding tests alongside your change is not optional here (CLAUDE.md §9).
 - **Flyway is disabled.** Migrations under `db/migration/postgresql/` are applied **manually**; a written migration is not a deployed one.
 
 ---

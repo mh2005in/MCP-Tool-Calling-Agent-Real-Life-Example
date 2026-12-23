@@ -1,3 +1,4 @@
+import { PortalLinkStatus } from './party.model';
 export type ServiceType = 'STUDY_PERMIT' | 'VISITOR_VISA' | 'SPOUSAL_SPONSORSHIP' |
   'EXPRESS_ENTRY' | 'WORK_PERMIT' | 'LMIA' | 'CITIZENSHIP' | 'PGWP' |
   'SUPER_VISA' | 'PR_CARD_PRTD' | 'PNP' | 'OTHER';
@@ -69,6 +70,8 @@ export interface ImmigrationCase {
   finalReviewedAt?: string;
   finalReviewNotes?: string;
   consultantSignedOff?: boolean;
+  clientLinkStatus?: PortalLinkStatus;
+  clientLinkExpiresAt?: string;
   totalChecklistItems?: number;
   completedItems?: number;
   missingItems?: number;

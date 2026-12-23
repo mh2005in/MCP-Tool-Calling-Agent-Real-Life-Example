@@ -291,17 +291,17 @@ Ordered by how much future work each one taxes.
 
 | # | Debt | Cost of leaving it | Requirement |
 | --- | --- | --- | --- |
-| 1 | **No test suite.** 6 backend/MCP files, **2 frontend**, against 37 services and 27 components | Every refactor is unverifiable. Twenty requirements are `VERIFIED` on code-reading alone | `DR-10`, `DR-14` |
+| 1 | **No test suite.** 9 backend/MCP files, **2 frontend**, against 37 services and 27 components | Every refactor is unverifiable. Twenty requirements are `VERIFIED` on code-reading alone | `DR-10`, `DR-14` |
 | 2 | **No tenant boundary.** Isolation rests on consultant scoping | Retrofit cost grows with every entity added — 32 today | `GAP-13`, `SEC-07` |
 | 3 | **No event/outbox layer.** Cross-feature reactions would be controller-coupled | Each new integration adds point-to-point logic | `GAP-12` |
 | 4 | **XFA classification is one boolean.** Static and dynamic XFA are indistinguishable; barcodes undetected | The exact failure mode §3.1 layer 1 exists to prevent | `F41-01` |
-| 5 | **Three controllers route to `/api/api/…`** and bypass the `/v1/**` matcher | Broken endpoints plus a security-rule gap | `DR-04` |
+| 5 | ~~Three controllers route to `/api/api/…`~~ — fixed 2026-12-23 | — | `DR-04` |
 | 6 | **No CI.** The only automated gate is a local pre-commit hook a fresh clone lacks | Nothing enforces build, test, or dependency scanning | `SEC-15` |
 | 7 | **Multi-DB dialects frozen at V2** | Three dead dialects tax every schema change | `D-4` / ADR-004 |
 | 8 | **No pagination anywhere** | DoS and bulk-exposure vector on every list endpoint | `DR-07` |
 | 9 | **`show-sql=true` in the main profile** | Bound PII in logs in every environment | `DR-08` |
 | 10 | **Audit detail is an unstructured JSON string**, and covers no security events | Compliance exports (`GAP-10`) cannot query it; `BR-4` is only half-enforced | `SEC-09`, `GAP-09` |
-| 11 | **Party portal tokens never expire** | Permanent unauthenticated access to case data | `DR-05` |
+| 11 | ~~Party portal tokens never expire~~ — fixed 2026-12-23: hashed, expiring, revocable | — | `DR-05` |
 | 12 | **No security headers** — no HSTS, no CSP | No edge hardening | `SEC-10` |
 
 ---

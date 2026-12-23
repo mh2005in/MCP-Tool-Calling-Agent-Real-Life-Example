@@ -6,6 +6,7 @@ import lombok.RequiredArgsConstructor;
 import org.springframework.beans.factory.annotation.Value;
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
+import org.springframework.http.HttpMethod;
 import org.springframework.security.config.annotation.method.configuration.EnableMethodSecurity;
 import org.springframework.security.config.annotation.web.builders.HttpSecurity;
 import org.springframework.security.config.annotation.web.configuration.EnableWebSecurity;
@@ -67,8 +68,12 @@ public class SecurityConfig {
                 // Public infrastructure / docs
                 .requestMatchers("/actuator/health").permitAll()
                 .requestMatchers("/swagger-ui/**", "/swagger-ui.html", "/v3/api-docs/**").permitAll()
-                // Public client-facing view (accessed via shared link, no login)
-                .requestMatchers("/v1/checklist/client/**").permitAll()
+                // Client and party portals: exactly these routes work without a login. ClientPortalService
+                // and PartyPortalService check the link token.
+                .requestMatchers(HttpMethod.GET, "/v1/client-portal/*").permitAll()
+                .requestMatchers(HttpMethod.POST, "/v1/client-portal/*/items/*/documents", "/v1/client-portal/*/documents").permitAll()
+                .requestMatchers(HttpMethod.GET, "/v1/portal/*").permitAll()
+                .requestMatchers(HttpMethod.POST, "/v1/portal/*/items/*/documents").permitAll()
                 // Everything else (incl. /v1/mcp/** calls from the MCP server) requires a valid Keycloak token
                 .requestMatchers("/v1/**").authenticated()
                 .anyRequest().authenticated()

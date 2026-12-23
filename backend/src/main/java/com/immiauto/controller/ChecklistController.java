@@ -4,7 +4,6 @@ import java.util.UUID;
 
 import com.immiauto.constants.ApiPaths;
 import com.immiauto.dto.ChecklistItemDto;
-import com.immiauto.dto.ClientChecklistResponse;
 import com.immiauto.enums.DocumentStatus;
 import com.immiauto.service.ChecklistService;
 import jakarta.validation.Valid;
@@ -57,10 +56,5 @@ public class ChecklistController {
     public ResponseEntity<Void> deleteItem(@PathVariable UUID caseId, @PathVariable UUID itemId) {
         checklistService.deleteItem(itemId);
         return ResponseEntity.noContent().build();
-    }
-
-    @GetMapping(ApiPaths.CHECKLIST_CLIENT_VIEW)
-    public ResponseEntity<ClientChecklistResponse> getClientChecklist(@PathVariable UUID caseId) {
-        return ResponseEntity.ok(checklistService.getClientChecklist(caseId));
     }
 }

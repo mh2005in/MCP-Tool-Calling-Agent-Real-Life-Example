@@ -9,6 +9,7 @@ import com.immiauto.enums.AppUserStatus;
 import com.immiauto.repository.CaseRepository;
 import com.immiauto.repository.ChecklistItemRepository;
 import com.immiauto.repository.ConsultantRepository;
+import com.immiauto.repository.PartyProfileRepository;
 import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Component;
 
@@ -29,6 +30,7 @@ public class ConsultantAccessService {
     private final ConsultantRepository consultantRepository;
     private final CaseRepository caseRepository;
     private final ChecklistItemRepository checklistItemRepository;
+    private final PartyProfileRepository partyProfileRepository;
 
     public boolean canAccess(UUID consultantId) {
         if (consultantId == null) {
@@ -74,6 +76,16 @@ public class ConsultantAccessService {
         }
         return checklistItemRepository.findById(itemId)
                 .map(item -> canAccess(item.getImmigrationCase().getConsultant().getId()))
+                .orElse(false);
+    }
+
+    /** Authorizes access to a case party by resolving its case -&gt; owning consultant. */
+    public boolean canAccessParty(UUID partyId) {
+        if (partyId == null) {
+            return false;
+        }
+        return partyProfileRepository.findById(partyId)
+                .map(party -> canAccessCase(party.getImmigrationCase().getId()))
                 .orElse(false);
     }
 }
