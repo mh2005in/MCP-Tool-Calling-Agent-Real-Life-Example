@@ -2,6 +2,7 @@ import { Component, OnInit } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { RouterLink, ActivatedRoute } from '@angular/router';
 import { ApiService } from '../../../core/services/api.service';
+import { formatDaysUntilExpiry, formatEnum, formatServiceType } from '../../../core/util/label.util';
 import { Dashboard } from '../../../core/models/dashboard.model';
 import { ImmigrationCase } from '../../../core/models/case.model';
 import { Consultant } from '../../../core/models/consultant.model';
@@ -106,20 +107,18 @@ export class DashboardComponent implements OnInit {
     });
   }
 
-  formatServiceType(t: string): string {
-    return t.replace(/_/g, ' ').replace(/\b\w/g, l => l.toUpperCase());
-  }
-
-  formatStatus(s: string): string {
-    return s.replace(/_/g, ' ').toLowerCase().replace(/\b\w/g, l => l.toUpperCase());
-  }
+  readonly formatServiceType = formatServiceType;
+  readonly formatEnum = formatEnum;
+  readonly formatDaysUntilExpiry = formatDaysUntilExpiry;
 
   getStatusBadgeClass(status: string): string {
     const map: Record<string, string> = {
       'INTAKE_PENDING': 'badge-neutral', 'INTAKE_COMPLETED': 'badge-info',
       'CHECKLIST_PENDING': 'badge-warning', 'DOCUMENTS_COLLECTING': 'badge-warning',
       'DOCUMENTS_UNDER_REVIEW': 'badge-info', 'FILE_READY': 'badge-success',
-      'APPLICATION_SUBMITTED': 'badge-primary', 'CLOSED': 'badge-neutral'
+      'APPLICATION_PREP': 'badge-info', 'FINAL_REVIEW': 'badge-warning',
+      'APPLICATION_SUBMITTED': 'badge-primary', 'POST_SUBMISSION': 'badge-info',
+      'DECISION_RECEIVED': 'badge-success', 'CLOSED': 'badge-neutral'
     };
     return map[status] || 'badge-neutral';
   }

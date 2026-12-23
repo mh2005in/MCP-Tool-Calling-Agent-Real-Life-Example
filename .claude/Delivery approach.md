@@ -41,7 +41,7 @@ The unit of delivery. Encoded in the **[`feature-slice`](skills/feature-slice/SK
 
 **Steps 9–11 are not optional and not deferred.** A slice that skips them creates the exact drift that
 Phase 0.5 exists to clean up — and the current suite is proof of what accumulates: 6 backend/MCP test
-files and 0 frontend files, against 37 services and 27 components.
+files and 2 frontend files, against 37 services and 27 components.
 
 ### 2.1 Step 0 — before a slice starts
 

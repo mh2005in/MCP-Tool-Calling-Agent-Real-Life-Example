@@ -59,7 +59,7 @@ public class DataSeeder implements CommandLineRunner {
                     .active(true)
                     .build());
 
-            // Demo Entra identity -> app_user mapping (demo user's real Entra oid).
+            // Demo Keycloak identity -> app_user mapping (the demo user's subject id).
             appUserRepo.save(AppUser.builder()
                     .externalSubject("0186e7d8-a81f-4526-b1bc-b4a5726af370")
                     .email(demoConsultant.getEmail())

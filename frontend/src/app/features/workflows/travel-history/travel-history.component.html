@@ -61,7 +61,7 @@
       <div class="form-group">
         <label>Purpose</label>
         <select [(ngModel)]="form.purpose">
-          <option *ngFor="let p of purposeOptions" [value]="p">{{ p.replace('_', ' ') }}</option>
+          <option *ngFor="let p of purposeOptions" [value]="p">{{ formatEnum(p) }}</option>
         </select>
       </div>
       <div class="form-group">
@@ -103,7 +103,7 @@
           <td>{{ e.entryDate | date:'mediumDate' }}</td>
           <td>{{ e.exitDate ? (e.exitDate | date:'mediumDate') : 'Ongoing' }}</td>
           <td>{{ e.daysAbsent }}</td>
-          <td><span class="purpose-badge">{{ e.purpose }}</span></td>
+          <td><span class="purpose-badge">{{ formatEnum(e.purpose) }}</span></td>
           <td class="actions-cell">
             <button class="btn-icon" (click)="openForm(e)" title="Edit">
               <span class="material-icons-outlined">edit</span>

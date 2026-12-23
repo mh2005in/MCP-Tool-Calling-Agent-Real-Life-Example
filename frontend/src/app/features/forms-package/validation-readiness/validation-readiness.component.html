@@ -1,5 +1,5 @@
 <div class="readiness">
-  <div *ngIf="loading" class="muted">Evaluating readiness…</div>
+  <div *ngIf="loading" class="text-muted">Evaluating readiness…</div>
   <div *ngIf="error" class="alert alert-error">{{ error }}</div>
 
   <ng-container *ngIf="report && !loading">
@@ -28,15 +28,15 @@
 
     <!-- Form filter -->
     <div class="filter-row" *ngIf="formCodes().length > 0">
-      <label>Filter by form:</label>
-      <select [(ngModel)]="formFilter">
+      <label for="form-filter">Filter by form:</label>
+      <select id="form-filter" [(ngModel)]="formFilter">
         <option value="ALL">All forms</option>
         <option *ngFor="let f of formCodes()" [value]="f">{{ f }}</option>
       </select>
     </div>
 
     <!-- Issues -->
-    <div *ngIf="report.issues.length === 0" class="muted empty">No validation issues found. 🎉</div>
+    <div *ngIf="report.issues.length === 0" class="text-muted empty">No validation issues found.</div>
 
     <ul class="issue-list">
       <li *ngFor="let i of filteredIssues()" class="issue">
@@ -53,6 +53,6 @@
       </li>
     </ul>
 
-    <p class="muted generated-at">Readiness evaluated {{ report.generatedAt }}</p>
+    <p class="text-muted generated-at">Readiness evaluated {{ report.generatedAt | date:'MMM d, yyyy h:mm a' }}</p>
   </ng-container>
 </div>

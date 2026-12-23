@@ -291,7 +291,7 @@ Ordered by how much future work each one taxes.
 
 | # | Debt | Cost of leaving it | Requirement |
 | --- | --- | --- | --- |
-| 1 | **No test suite.** 6 backend/MCP files, **0 frontend**, against 37 services and 27 components | Every refactor is unverifiable. Twenty requirements are `VERIFIED` on code-reading alone | `DR-10`, `DR-14` |
+| 1 | **No test suite.** 6 backend/MCP files, **2 frontend**, against 37 services and 27 components | Every refactor is unverifiable. Twenty requirements are `VERIFIED` on code-reading alone | `DR-10`, `DR-14` |
 | 2 | **No tenant boundary.** Isolation rests on consultant scoping | Retrofit cost grows with every entity added — 32 today | `GAP-13`, `SEC-07` |
 | 3 | **No event/outbox layer.** Cross-feature reactions would be controller-coupled | Each new integration adds point-to-point logic | `GAP-12` |
 | 4 | **XFA classification is one boolean.** Static and dynamic XFA are indistinguishable; barcodes undetected | The exact failure mode §3.1 layer 1 exists to prevent | `F41-01` |

@@ -8,7 +8,7 @@ import lombok.*;
 import java.util.UUID;
 
 /**
- * Maps a Microsoft Entra External ID identity (external subject / oid) to an
+ * Maps a Keycloak identity (external subject) to an
  * application user. Identity concerns are kept separate from the domain
  * {@link Consultant} so that clients/parties can also authenticate later.
  */
@@ -21,7 +21,7 @@ import java.util.UUID;
 @Builder
 public class AppUser extends BaseEntity {
 
-    /** Entra object id (oid) or subject (sub) - the stable external identifier. */
+    /** Keycloak subject (sub) - the stable external identifier. */
     @Column(name = "external_subject", nullable = false, unique = true, updatable = false)
     private String externalSubject;
 
@@ -31,7 +31,7 @@ public class AppUser extends BaseEntity {
     @Column(name = "display_name")
     private String displayName;
 
-    /** Entra tenant id (tid claim). */
+    /** Identity-provider tenant id. Unused with Keycloak, which has no tenant claim. */
     @Column(name = "tenant_id")
     private String tenantId;
 

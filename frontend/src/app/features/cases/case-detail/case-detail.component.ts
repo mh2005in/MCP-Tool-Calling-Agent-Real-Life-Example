@@ -3,7 +3,8 @@ import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
 import { ActivatedRoute, RouterModule } from '@angular/router';
 import { ApiService } from '../../../core/services/api.service';
-import { ImmigrationCase, CaseStatus, LeadStatus } from '../../../core/models/case.model';
+import { formatDaysUntilExpiry, formatEnum, formatServiceType } from '../../../core/util/label.util';
+import { ImmigrationCase, CaseStatus, LeadStatus, CASE_STATUSES } from '../../../core/models/case.model';
 import { ChecklistItem, DocumentStatus } from '../../../core/models/checklist.model';
 import { CaseDocument } from '../../../core/models/document.model';
 import { Reminder } from '../../../core/models/reminder.model';
@@ -34,12 +35,7 @@ export class CaseDetailComponent implements OnInit {
   activeTab = 'overview';
   tabs: { key: string; label: string; icon: string; count?: number }[] = [];
 
-  caseStatuses: CaseStatus[] = [
-    'INTAKE_PENDING', 'INTAKE_COMPLETED', 'CHECKLIST_PENDING',
-    'DOCUMENTS_COLLECTING', 'DOCUMENTS_UNDER_REVIEW', 'FILE_READY',
-    'APPLICATION_PREP', 'FINAL_REVIEW',
-    'APPLICATION_SUBMITTED', 'POST_SUBMISSION', 'DECISION_RECEIVED', 'CLOSED'
-  ];
+  caseStatuses = CASE_STATUSES;
   newCaseStatus: CaseStatus = '' as CaseStatus;
 
   // Checklist add
@@ -260,20 +256,9 @@ export class CaseDetailComponent implements OnInit {
     this.api.approveReminder(r.id!, 'consultant').subscribe(() => this.loadReminders());
   }
 
-  formatEnum(val: string): string {
-    return val.replace(/_/g, ' ').replace(/\b\w/g, l => l.toUpperCase()).toLowerCase().replace(/^\w/, l => l.toUpperCase());
-  }
-
-  formatServiceType(type: string): string {
-    const map: Record<string, string> = {
-      STUDY_PERMIT: 'Study Permit', VISITOR_VISA: 'Visitor Visa',
-      SPOUSAL_SPONSORSHIP: 'Spousal Sponsorship', EXPRESS_ENTRY: 'Express Entry',
-      WORK_PERMIT: 'Work Permit', LMIA: 'LMIA', CITIZENSHIP: 'Citizenship',
-      PGWP: 'Post-Graduation Work Permit', SUPER_VISA: 'Super Visa',
-      PR_CARD_PRTD: 'PR Card / PRTD', PNP: 'Provincial Nominee Program', OTHER: 'Other'
-    };
-    return map[type] || type;
-  }
+  readonly formatEnum = formatEnum;
+  readonly formatServiceType = formatServiceType;
+  readonly formatDaysUntilExpiry = formatDaysUntilExpiry;
 
   onChecklistGenerated() {
     this.loadChecklist();

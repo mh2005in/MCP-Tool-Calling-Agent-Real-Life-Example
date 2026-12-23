@@ -18,25 +18,11 @@
     </div>
     <select [(ngModel)]="filterServiceType" (change)="applyFilters()">
       <option value="">All Service Types</option>
-      <option value="STUDY_PERMIT">Study Permit</option>
-      <option value="VISITOR_VISA">Visitor Visa</option>
-      <option value="SPOUSAL_SPONSORSHIP">Spousal Sponsorship</option>
-      <option value="EXPRESS_ENTRY">Express Entry</option>
-      <option value="WORK_PERMIT">Work Permit</option>
-      <option value="LMIA">LMIA</option>
-      <option value="CITIZENSHIP">Citizenship</option>
+      <option *ngFor="let t of serviceTypes" [value]="t.value">{{ t.label }}</option>
     </select>
     <select [(ngModel)]="filterCaseStatus" (change)="applyFilters()">
       <option value="">All Statuses</option>
-      <option value="INTAKE_PENDING">Intake Pending</option>
-      <option value="INTAKE_COMPLETED">Intake Completed</option>
-      <option value="CHECKLIST_PENDING">Checklist Pending</option>
-      <option value="DOCUMENTS_COLLECTING">Collecting Documents</option>
-      <option value="DOCUMENTS_UNDER_REVIEW">Under Review</option>
-      <option value="FILE_READY">File Ready</option>
-      <option value="APPLICATION_SUBMITTED">Submitted</option>
-      <option value="DECISION_RECEIVED">Decision Received</option>
-      <option value="CLOSED">Closed</option>
+      <option *ngFor="let s of caseStatuses" [value]="s">{{ formatEnum(s) }}</option>
     </select>
   </div>
 </div>
@@ -57,7 +43,7 @@
       </tr>
     </thead>
     <tbody>
-      <tr *ngFor="let c of filteredCases" [routerLink]="['/consultant', consultantId, 'cases', c.id]" class="clickable-row">
+      <tr #row *ngFor="let c of filteredCases" (keydown.enter)="row.click()" [routerLink]="['/consultant', consultantId, 'cases', c.id]" class="clickable-row">
         <td><span class="mono">{{ c.caseNumber }}</span></td>
         <td class="fw-600">{{ c.clientName || '—' }}</td>
         <td><span class="badge" [ngClass]="serviceClass(c.serviceType)">{{ formatServiceType(c.serviceType) }}</span></td>

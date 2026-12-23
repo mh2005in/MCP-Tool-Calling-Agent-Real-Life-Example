@@ -5,7 +5,7 @@ import org.springframework.boot.autoconfigure.SpringBootApplication;
 import org.springframework.security.core.context.SecurityContextHolder;
 
 /**
- * HTTP MCP server, secured as a Microsoft Entra OAuth2 resource server.
+ * HTTP MCP server, secured as an OAuth2 resource server for Keycloak tokens.
  * Replaces the former stdio entry point ({@code ApiMappingMcpServer}); this server is HTTP-only.
  */
 @SpringBootApplication

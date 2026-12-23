@@ -2,6 +2,7 @@ import { Component, Input, OnInit } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
 import { ApiService } from '../../../core/services/api.service';
+import { formatEnum } from '../../../core/util/label.util';
 import { RelationshipTimelineEntry } from '../../../core/models/workflow.model';
 
 @Component({
@@ -69,9 +70,7 @@ export class RelationshipTimelineComponent implements OnInit {
 
   cancelForm() { this.showForm = false; }
 
-  formatMilestone(type: string): string {
-    return type.replace(/_/g, ' ').toLowerCase().replace(/^\w/, c => c.toUpperCase());
-  }
+  readonly formatEnum = formatEnum;
 
   private emptyForm(): Partial<RelationshipTimelineEntry> {
     return { milestoneType: 'FIRST_CONTACT', milestoneDate: '', location: '', description: '', evidenceCategory: '', evidenceCount: 0, sortOrder: 1 };

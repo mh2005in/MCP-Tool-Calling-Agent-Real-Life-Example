@@ -1,5 +1,4 @@
 .page-header { display: flex; justify-content: space-between; align-items: flex-start; margin-bottom: var(--space-lg); }
-.page-header h1 { font-size: 1.6rem; font-weight: 700; }
 .text-secondary { color: var(--color-text-secondary); font-size: 0.85rem; margin-top: 4px; }
 
 /* Stats */

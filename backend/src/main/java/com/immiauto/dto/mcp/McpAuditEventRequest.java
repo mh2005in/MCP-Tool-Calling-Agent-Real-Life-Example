@@ -13,10 +13,10 @@ import lombok.*;
 @Builder
 public class McpAuditEventRequest {
 
-    /** Entra subject (oid) of the user who invoked the tool. */
+    /** Keycloak subject (sub) of the user who invoked the tool. */
     private String externalSubject;
 
-    /** Entra tenant id (tid). */
+    /** Identity-provider tenant id. Unused with Keycloak, which has no tenant claim. */
     private String tenantId;
 
     @NotBlank(message = "toolName is required")

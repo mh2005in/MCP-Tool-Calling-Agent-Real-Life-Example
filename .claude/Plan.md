@@ -40,7 +40,7 @@ Four rules govern the ordering:
 
 | Phase | Window | Outcome | Requirements | Exit criteria |
 | --- | --- | --- | --- | --- |
-| **0.5 Drift** | Weeks 1–5 | The code matches its own audits, and the suite can prove it | `DR-02`…`DR-10`, `DR-12`…`DR-15` (13 open) | All 13 closed or explicitly accepted; backend tests above 60 files; frontend specs above 0 |
+| **0.5 Drift** | Weeks 1–5 | The code matches its own audits, and the suite can prove it | `DR-02`…`DR-10`, `DR-12`…`DR-15` (12 open) | All 13 closed or explicitly accepted; backend tests above 60 files; frontend specs above 0 |
 | **0 Foundation** | Months 1–3 | Safe commercial baseline | `SEC-01`…`SEC-16`, `GAP-14`, outbox, tenant design | Isolation and restore tests pass; critical events audited; architecture decisions approved |
 | **1 Finish 4.1** | Months 2–4 | Form automation is genuinely done | `F41-01`, `F41-02`, `F41-12`, `F41-13`, `GAP-09` | Selected programs produce repeatable, version-linked, consultant-approved packages with measured error rates |
 | **2 Retain & collect** | Months 4–8 | Complete lead-to-retainer workflow | `GAP-03`, `GAP-02`, `GAP-04`, `GAP-11`, `GAP-06` (shell) | A firm can book, retain, invoice, collect payment, and onboard a client with **no duplicate entry** |

@@ -2,6 +2,7 @@ import { Component, Input, OnInit } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
 import { ApiService } from '../../../core/services/api.service';
+import { formatEnum } from '../../../core/util/label.util';
 import { RecruitmentEvidence, CandidateComparison } from '../../../core/models/workflow.model';
 import { LmiaCompliance } from '../../../core/models/automation.model';
 
@@ -30,6 +31,8 @@ export class RecruitmentTrackerComponent implements OnInit {
   evidenceTypes = ['JOB_AD', 'JOB_BANK_POSTING', 'INTERVIEW_RECORD', 'APPLICANT_SUMMARY', 'SCREENSHOT'];
   candidateTypes: ('CANADIAN' | 'FOREIGN')[] = ['CANADIAN', 'FOREIGN'];
   outcomeOptions = ['HIRED', 'NOT_HIRED', 'WITHDREW', 'NO_RESPONSE'];
+
+  readonly formatEnum = formatEnum;
 
   constructor(private api: ApiService) {}
 

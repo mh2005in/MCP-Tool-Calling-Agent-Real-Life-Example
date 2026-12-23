@@ -70,7 +70,7 @@
         <td class="text-mono text-sm">{{ c.caseNumber }}</td>
         <td>{{ c.clientName }}</td>
         <td><span class="badge badge-primary">{{ formatServiceType(c.serviceType) }}</span></td>
-        <td><span [class]="'badge ' + getStatusBadgeClass(c.caseStatus)">{{ formatStatus(c.caseStatus) }}</span></td>
+        <td><span [class]="'badge ' + getStatusBadgeClass(c.caseStatus)">{{ formatEnum(c.caseStatus) }}</span></td>
         <td>
           <div class="progress-bar-mini">
             <div class="progress-fill" [style.width.%]="getDocProgress(c)"></div>

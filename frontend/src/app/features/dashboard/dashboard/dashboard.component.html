@@ -46,14 +46,14 @@
   </div>
 </div>
 
-<!-- Middle row: Pending Approvals + Quick Actions + AI Insights -->
+<!-- Middle row: Reminders to Approve + Quick Actions + AI Insights -->
 <div class="grid-3 mb-md" *ngIf="!loading">
-  <!-- Pending Approvals -->
+  <!-- Reminders to Approve -->
   <div class="card section-card">
     <div class="section-header">
       <h3 class="section-title">
         <span class="material-icons-outlined">approval</span>
-        Pending Approvals
+        Reminders to Approve
       </h3>
       <span class="count-badge">{{ pendingReminders.length }}</span>
     </div>
@@ -62,13 +62,13 @@
         <span class="material-icons-outlined list-icon text-warning">pending_actions</span>
         <div class="list-item-content">
           <span class="list-item-title">{{ r.subject }}</span>
-          <span class="list-item-meta">{{ r.channel }} · {{ r.status }}</span>
+          <span class="list-item-meta">{{ formatEnum(r.channel) }} · {{ formatEnum(r.status) }}</span>
         </div>
       </div>
     </div>
     <div *ngIf="pendingReminders.length === 0" class="section-empty">
       <span class="material-icons-outlined">done_all</span>
-      <p>No pending approvals</p>
+      <p>No reminders waiting for approval</p>
     </div>
   </div>
 
@@ -86,7 +86,7 @@
         <span class="material-icons-outlined spin" *ngIf="scanningExpiry">sync</span>
         <span>Scan for Expiry Alerts</span>
       </button>
-      <a class="quick-action-btn" [routerLink]="['/consultant', consultantId, 'templates']">
+      <a class="quick-action-btn" *ngIf="consultant?.admin" [routerLink]="['/consultant', consultantId, 'templates']">
         <span class="material-icons-outlined">description</span>
         <span>Manage Templates</span>
       </a>
@@ -112,21 +112,21 @@
         <span class="material-icons-outlined ai-icon">summarize</span>
         <div>
           <span class="ai-insight-label">Intake summaries pending review</span>
-          <span class="ai-insight-value">0</span>
+          <span class="ai-insight-value">—</span>
         </div>
       </div>
       <div class="ai-insight-item">
         <span class="material-icons-outlined ai-icon">category</span>
         <div>
           <span class="ai-insight-label">Documents awaiting classification</span>
-          <span class="ai-insight-value">0</span>
+          <span class="ai-insight-value">—</span>
         </div>
       </div>
       <div class="ai-insight-item">
         <span class="material-icons-outlined ai-icon">compare_arrows</span>
         <div>
           <span class="ai-insight-label">Consistency issues detected</span>
-          <span class="ai-insight-value">0</span>
+          <span class="ai-insight-value">—</span>
         </div>
       </div>
     </div>
@@ -144,7 +144,7 @@
       </h3>
     </div>
     <div *ngIf="missingDocsCases.length > 0" class="section-list">
-      <div class="section-list-item" *ngFor="let c of missingDocsCases"
+      <div #row class="section-list-item" *ngFor="let c of missingDocsCases" (keydown.enter)="row.click()"
            [routerLink]="['/consultant', consultantId, 'cases', c.id]" style="cursor:pointer">
         <div class="list-item-content">
           <span class="list-item-title">{{ c.clientName }}</span>
@@ -175,9 +175,9 @@
           <span class="list-item-meta">{{ a.clientName }} · {{ a.caseNumber }}</span>
         </div>
         <div class="alert-right">
-          <span class="badge" [ngClass]="getSeverityClass(a.severity)">{{ a.severity }}</span>
+          <span class="badge" [ngClass]="getSeverityClass(a.severity)">{{ formatEnum(a.severity) }}</span>
           <span class="expiry-days" [class.expiry-critical]="a.daysUntilExpiry <= 7">
-            {{ a.daysUntilExpiry }}d
+            {{ formatDaysUntilExpiry(a.daysUntilExpiry) }}
           </span>
         </div>
       </div>
@@ -208,11 +208,11 @@
       </tr>
     </thead>
     <tbody>
-      <tr *ngFor="let c of cases.slice(0, 10)" style="cursor:pointer" [routerLink]="['/consultant', consultantId, 'cases', c.id]">
+      <tr #row *ngFor="let c of cases.slice(0, 10)" (keydown.enter)="row.click()" style="cursor:pointer" [routerLink]="['/consultant', consultantId, 'cases', c.id]">
         <td class="text-mono text-sm">{{ c.caseNumber }}</td>
         <td>{{ c.clientName }}</td>
         <td><span class="badge badge-primary">{{ formatServiceType(c.serviceType) }}</span></td>
-        <td><span [class]="'badge ' + getStatusBadgeClass(c.caseStatus)">{{ formatStatus(c.caseStatus) }}</span></td>
+        <td><span [class]="'badge ' + getStatusBadgeClass(c.caseStatus)">{{ formatEnum(c.caseStatus) }}</span></td>
         <td>
           <div class="progress-bar-mini">
             <div class="progress-fill" [style.width.%]="getDocProgress(c)"></div>

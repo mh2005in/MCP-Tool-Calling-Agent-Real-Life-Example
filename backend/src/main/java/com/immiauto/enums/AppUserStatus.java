@@ -1,7 +1,7 @@
 package com.immiauto.enums;
 
 /**
- * Lifecycle status of an application user mapped from a Microsoft Entra identity.
+ * Lifecycle status of an application user mapped from a Keycloak identity.
  */
 public enum AppUserStatus {
     ACTIVE,

@@ -2,6 +2,7 @@ import { Component, Input, OnInit } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
 import { ApiService } from '../../../core/services/api.service';
+import { formatEnum } from '../../../core/util/label.util';
 import { WorkHistoryEntry } from '../../../core/models/workflow.model';
 
 @Component({
@@ -20,6 +21,8 @@ export class WorkHistoryComponent implements OnInit {
   form: Partial<WorkHistoryEntry> = this.emptyForm();
 
   employmentTypes = ['FULL_TIME', 'PART_TIME', 'SELF_EMPLOYED', 'CONTRACT'];
+
+  readonly formatEnum = formatEnum;
 
   constructor(private api: ApiService) {}
 

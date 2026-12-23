@@ -31,7 +31,7 @@
       </tr>
     </thead>
     <tbody>
-      <tr *ngFor="let c of filteredClients" [routerLink]="['/consultant', consultantId, 'clients', c.id]" class="clickable-row">
+      <tr #row *ngFor="let c of filteredClients" (keydown.enter)="row.click()" [routerLink]="['/consultant', consultantId, 'clients', c.id]" class="clickable-row">
         <td><span class="mono">{{ c.clientNumber || '—' }}</span></td>
         <td class="fw-600">{{ c.fullName }}</td>
         <td>{{ c.email }}</td>

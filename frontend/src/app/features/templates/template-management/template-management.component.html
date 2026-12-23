@@ -156,7 +156,7 @@
             <span class="reviewer-name">{{ t.approvedByConsultantName }}</span>
             <span class="reviewer-date" *ngIf="t.approvedDate">{{ t.approvedDate | date:'MMM d, yyyy' }}</span>
           </div>
-          <span class="no-reviewer" *ngIf="!t.reviewedByConsultantName && !t.approvedByConsultantName">--</span>
+          <span class="no-reviewer" *ngIf="!t.reviewedByConsultantName && !t.approvedByConsultantName">—</span>
         </td>
         <td>
           <div class="action-btns">
@@ -196,7 +196,7 @@
     <div class="audit-header">
       <h3>Audit History</h3>
       <span class="audit-subtitle">{{ auditTemplateName }}</span>
-      <button class="btn-icon-sm audit-close" (click)="closeAudit()">
+      <button class="btn-icon-sm audit-close" title="Close" (click)="closeAudit()">
         <span class="material-icons-outlined">close</span>
       </button>
     </div>

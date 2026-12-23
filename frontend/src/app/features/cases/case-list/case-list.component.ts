@@ -3,7 +3,8 @@ import { CommonModule } from '@angular/common';
 import { RouterModule, ActivatedRoute } from '@angular/router';
 import { FormsModule } from '@angular/forms';
 import { ApiService } from '../../../core/services/api.service';
-import { ImmigrationCase, ServiceType, CaseStatus } from '../../../core/models/case.model';
+import { SERVICE_TYPE_OPTIONS, formatEnum, formatServiceType } from '../../../core/util/label.util';
+import { ImmigrationCase, ServiceType, CaseStatus, CASE_STATUSES } from '../../../core/models/case.model';
 
 @Component({
   selector: 'app-case-list',
@@ -21,6 +22,9 @@ export class CaseListComponent implements OnInit {
   searchQuery = '';
   filterServiceType = '';
   filterCaseStatus = '';
+
+  readonly serviceTypes = SERVICE_TYPE_OPTIONS;
+  readonly caseStatuses = CASE_STATUSES;
 
   constructor(private api: ApiService, private route: ActivatedRoute) {}
 
@@ -59,18 +63,8 @@ export class CaseListComponent implements OnInit {
     return new Date(deadline) < new Date();
   }
 
-  formatEnum(val: string): string {
-    return val.replace(/_/g, ' ').replace(/\b\w/g, l => l.toUpperCase()).toLowerCase().replace(/^\w/, l => l.toUpperCase());
-  }
-
-  formatServiceType(type: ServiceType): string {
-    const map: Record<string, string> = {
-      STUDY_PERMIT: 'Study Permit', VISITOR_VISA: 'Visitor Visa',
-      SPOUSAL_SPONSORSHIP: 'Spousal', EXPRESS_ENTRY: 'Express Entry',
-      WORK_PERMIT: 'Work Permit', LMIA: 'LMIA', CITIZENSHIP: 'Citizenship', OTHER: 'Other'
-    };
-    return map[type] || type;
-  }
+  readonly formatEnum = formatEnum;
+  readonly formatServiceType = formatServiceType;
 
   serviceClass(type: ServiceType): string {
     const map: Record<string, string> = {
@@ -82,8 +76,8 @@ export class CaseListComponent implements OnInit {
   }
 
   statusClass(status: CaseStatus): string {
-    const active = ['DOCUMENTS_COLLECTING', 'DOCUMENTS_UNDER_REVIEW', 'POST_SUBMISSION'];
-    const pending = ['INTAKE_PENDING', 'CHECKLIST_PENDING'];
+    const active = ['DOCUMENTS_COLLECTING', 'DOCUMENTS_UNDER_REVIEW', 'POST_SUBMISSION', 'APPLICATION_PREP', 'FINAL_REVIEW'];
+    const pending = ['INTAKE_PENDING', 'CHECKLIST_PENDING', 'INTAKE_COMPLETED'];
     const done = ['FILE_READY', 'APPLICATION_SUBMITTED', 'DECISION_RECEIVED'];
     if (active.includes(status)) return 'badge-status-active';
     if (pending.includes(status)) return 'badge-status-pending';

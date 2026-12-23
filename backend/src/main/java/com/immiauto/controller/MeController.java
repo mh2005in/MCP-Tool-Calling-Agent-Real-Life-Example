@@ -13,7 +13,7 @@ import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RestController;
 
 /**
- * Returns the profile of the currently authenticated Entra user. The frontend
+ * Returns the profile of the currently authenticated Keycloak user. The frontend
  * calls this after login to discover its role, consultant id, and admin status.
  */
 @RestController

@@ -3,6 +3,7 @@ import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
 import { RouterModule, ActivatedRoute, Router } from '@angular/router';
 import { ApiService } from '../../../core/services/api.service';
+import { SERVICE_TYPE_OPTIONS, formatEnum, formatServiceType } from '../../../core/util/label.util';
 import { ChecklistTemplate, AuditLogEntry, ServiceType } from '../../../core/models/checklist.model';
 
 @Component({
@@ -21,20 +22,7 @@ export class TemplateManagementComponent implements OnInit {
   filterApproval: '' | 'approved' | 'pending' = '';
   searchQuery = '';
 
-  serviceTypes: { value: ServiceType; label: string }[] = [
-    { value: 'STUDY_PERMIT', label: 'Study Permit' },
-    { value: 'VISITOR_VISA', label: 'Visitor Visa' },
-    { value: 'SPOUSAL_SPONSORSHIP', label: 'Spousal Sponsorship' },
-    { value: 'EXPRESS_ENTRY', label: 'Express Entry' },
-    { value: 'WORK_PERMIT', label: 'Work Permit' },
-    { value: 'LMIA', label: 'LMIA' },
-    { value: 'CITIZENSHIP', label: 'Citizenship' },
-    { value: 'PGWP', label: 'PGWP' },
-    { value: 'SUPER_VISA', label: 'Super Visa' },
-    { value: 'PR_CARD_PRTD', label: 'PR Card / PRTD' },
-    { value: 'PNP', label: 'PNP' },
-    { value: 'OTHER', label: 'Other' }
-  ];
+  serviceTypes = SERVICE_TYPE_OPTIONS;
 
   showCreateForm = false;
   editingTemplate: ChecklistTemplate | null = null;
@@ -189,14 +177,9 @@ export class TemplateManagementComponent implements OnInit {
     this.showAuditPanel = false;
     this.auditLog = [];
   }
+  readonly formatServiceType = formatServiceType;
 
-  formatServiceType(type: string): string {
-    return this.serviceTypes.find(s => s.value === type)?.label || type;
-  }
-
-  formatEnum(val: string): string {
-    return val.replace(/_/g, ' ').replace(/\b\w/g, l => l.toUpperCase()).toLowerCase().replace(/^\w/, l => l.toUpperCase());
-  }
+  readonly formatEnum = formatEnum;
 
   approvedCount(): number { return this.templates.filter(t => t.approvedForUse).length; }
   pendingCount(): number { return this.templates.filter(t => !t.approvedForUse).length; }

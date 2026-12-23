@@ -53,15 +53,15 @@
         <input type="text" class="form-control" placeholder="Search clients by name or email..."
                [(ngModel)]="clientSearch" (input)="searchClients()" (focus)="showDropdown = true">
         <div class="client-dropdown" *ngIf="showDropdown && clientResults.length > 0">
-          <div class="client-option" *ngFor="let cl of clientResults" (click)="selectClient(cl)">
+          <button type="button" class="client-option" *ngFor="let cl of clientResults" (click)="selectClient(cl)">
             <span class="client-name">{{ cl.fullName }}</span>
             <span class="client-email">{{ cl.email }}</span>
-          </div>
+          </button>
         </div>
         <div class="selected-client" *ngIf="selectedClient">
           <span class="material-icons-outlined">person</span>
           <span>{{ selectedClient.fullName }} — {{ selectedClient.email }}</span>
-          <button class="btn-icon" (click)="clearClient()">
+          <button type="button" class="btn-icon" (click)="clearClient()" title="Clear selected client">
             <span class="material-icons-outlined">close</span>
           </button>
         </div>

@@ -2,6 +2,7 @@ import { Component, Input, Output, EventEmitter, OnChanges, SimpleChanges } from
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
 import { ApiService } from '../../../core/services/api.service';
+import { formatEnum } from '../../../core/util/label.util';
 import { ImmigrationCase, CaseStatus, LeadStatus } from '../../../core/models/case.model';
 
 interface PipelineStage {
@@ -156,7 +157,5 @@ export class CasePipelineComponent implements OnChanges {
     });
   }
 
-  formatEnum(val: string): string {
-    return val.replace(/_/g, ' ').replace(/\b\w/g, l => l.toUpperCase()).toLowerCase().replace(/^\w/, l => l.toUpperCase());
-  }
+  readonly formatEnum = formatEnum;
 }

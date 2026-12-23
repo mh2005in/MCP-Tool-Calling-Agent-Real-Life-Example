@@ -13,7 +13,7 @@
 | --- | ---: | --- |
 | Backend | **2** | `GlobalExceptionHandlerTest`, `UserProvisioningServiceTest` |
 | MCP | **4** | `McpSecurityConfigTest`, `ToolMappingLoaderTest`, `ApiToolExecutorTest`, `TemplateResolverTest` |
-| Frontend | **0** | — |
+| Frontend | **2** | `label.util`, `layout.util` — run with `npm run test:unit` (Node 22.18+ built-in runner, no browser) |
 | **Against** | | 37 services · 17 controllers · 31 repositories · 27 components · 121 API calls |
 
 **Nothing in the forms and package domain is tested.** That is 2,218 lines across eight services,

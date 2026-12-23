@@ -3,6 +3,7 @@ import { RouterOutlet, RouterLink, RouterLinkActive, Router, NavigationEnd } fro
 import { CommonModule } from '@angular/common';
 import { filter } from 'rxjs/operators';
 import { AuthService } from './core/auth/auth.service';
+import { isFullWidthPage } from './core/util/layout.util';
 
 @Component({
   selector: 'app-root',
@@ -12,7 +13,7 @@ import { AuthService } from './core/auth/auth.service';
   styleUrls: ['./app.component.css']
 })
 export class AppComponent implements OnInit {
-  isAdminPage = true;
+  isFullWidth = true;
   consultantId = '';
 
   constructor(private router: Router, public auth: AuthService) {
@@ -20,11 +21,7 @@ export class AppComponent implements OnInit {
       filter((e): e is NavigationEnd => e instanceof NavigationEnd)
     ).subscribe(event => {
       const url = event.urlAfterRedirects;
-      // Full-width pages without the consultant sidebar.
-      this.isAdminPage = url === '/'
-        || url.startsWith('/unauthorized')
-        || url.startsWith('/auth/')
-        || url.startsWith('/client/');
+      this.isFullWidth = isFullWidthPage(url);
 
       const match = url.match(/\/consultant\/([^/]+)/);
       this.consultantId = match ? match[1] : '';
@@ -37,7 +34,7 @@ export class AppComponent implements OnInit {
   }
 
   ngOnInit(): void {
-    // Process any pending Entra redirect response, then load the app profile.
+    // Load the app profile once the Keycloak session is resolved.
     this.auth.initialize().subscribe(() => {
       if (this.auth.isAuthenticated()) {
         this.auth.loadProfile().subscribe({ error: () => {} });

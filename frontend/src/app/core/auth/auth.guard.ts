@@ -4,7 +4,7 @@ import { KeycloakService } from 'keycloak-angular';
 
 /**
  * Requires an authenticated Keycloak session. If the user is not logged in, redirects to Keycloak
- * and returns to the originally requested URL after login. Replaces the former MSAL guard.
+ * and returns to the originally requested URL after login.
  */
 export const authGuard: CanActivateFn = async (_route, state) => {
   const keycloak = inject(KeycloakService);

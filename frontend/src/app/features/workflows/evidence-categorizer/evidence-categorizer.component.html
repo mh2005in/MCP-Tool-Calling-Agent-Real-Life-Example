@@ -19,8 +19,10 @@
   <div *ngIf="!loading && !error">
     <!-- Category summary cards -->
     <div class="category-grid">
-      <div
+      <button
+        type="button"
         class="category-card"
+        [attr.aria-pressed]="filterCategory === cat.name"
         *ngFor="let cat of categories"
         (click)="selectFilter(cat.name)"
         [class.active]="filterCategory === cat.name"
@@ -28,7 +30,7 @@
         <span class="material-icons-outlined cat-icon">{{ cat.icon }}</span>
         <span class="cat-count">{{ cat.count }}</span>
         <span class="cat-label">{{ cat.name }}</span>
-      </div>
+      </button>
     </div>
 
     <!-- Active filter indicator -->
@@ -78,7 +80,7 @@
             'badge-danger': doc.status === 'REJECTED' || doc.status === 'EXPIRED',
             'badge-info': doc.status === 'CONSULTANT_ACTION_NEEDED',
             'badge-neutral': doc.status === 'NOT_UPLOADED'
-          }">{{ doc.status?.replace('_', ' ') }}</span>
+          }">{{ formatEnum(doc.status) }}</span>
           <span class="category-tag">
             <span class="material-icons-outlined">{{ categoryIcons[resolveCategory(doc)] }}</span>
             {{ resolveCategory(doc) }}

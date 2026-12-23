@@ -225,7 +225,7 @@ winget install gitleaks
 
 [`.claude/status dashboard.md`](.claude/status%20dashboard.md) tracks 70 requirements against the code. Two things a new contributor should know up front:
 
-- **Test coverage is thin** — 6 test files for ~30 services and 17 controllers. Adding tests alongside your change is not optional here (CLAUDE.md §9).
+- **Test coverage is thin** — 6 Java test files for ~30 services and 17 controllers, plus 2 frontend ones (`npm run test:unit` in `frontend/`, Node 22.18+). Adding tests alongside your change is not optional here (CLAUDE.md §9).
 - **Flyway is disabled.** Migrations under `db/migration/postgresql/` are applied **manually**; a written migration is not a deployed one.
 
 ---

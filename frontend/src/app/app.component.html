@@ -1,5 +1,5 @@
-﻿<div class="app-shell" [class.no-sidebar]="isAdminPage">
-  <aside class="sidebar" *ngIf="!isAdminPage">
+﻿<div class="app-shell">
+  <aside class="sidebar" *ngIf="!isFullWidth">
     <div class="sidebar-header">
       <div class="logo">
         <span class="logo-icon" aria-hidden="true"><span></span></span>
@@ -25,7 +25,7 @@
       </a>
 
       <ng-container *ngIf="isAdminConsultant">
-        <div class="nav-section-label" style="padding:1rem 1rem .4rem;font-size:.72rem;font-weight:600;letter-spacing:.05em;text-transform:uppercase;opacity:.6">My Organization</div>
+        <div class="nav-section-label">My Organization</div>
         <a [routerLink]="'/consultant/' + navConsultantId + '/org-dashboard'" routerLinkActive="active" class="nav-item">
           <span class="material-icons-outlined">corporate_fare</span>
           Organization
@@ -38,6 +38,10 @@
           <span class="material-icons-outlined">description</span>
           Templates
         </a>
+        <a [routerLink]="'/consultant/' + navConsultantId + '/form-catalogue'" routerLinkActive="active" class="nav-item">
+          <span class="material-icons-outlined">library_books</span>
+          Form Catalogue
+        </a>
       </ng-container>
     </nav>
 
@@ -46,14 +50,14 @@
         <span class="status-dot"></span>
         <div><strong>Secure workspace</strong><small>Protected client data</small></div>
       </div>
-      <a *ngIf="auth.isAuthenticated()" (click)="logout()" class="nav-item" style="cursor:pointer">
+      <button type="button" *ngIf="auth.isAuthenticated()" (click)="logout()" class="nav-item nav-button">
         <span class="material-icons-outlined">logout</span>
         Sign out
-      </a>
+      </button>
     </div>
   </aside>
 
-  <main class="main-content" [class.full-width]="isAdminPage">
+  <main class="main-content" [class.full-width]="isFullWidth">
     <router-outlet />
   </main>
 </div>

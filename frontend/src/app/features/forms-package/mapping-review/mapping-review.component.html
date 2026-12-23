@@ -1,9 +1,10 @@
 <div class="mapping-review">
 
-  <div class="page-head">
+  <div class="page-header">
     <div>
       <a class="back-link" [routerLink]="['/consultant', consultantId, 'cases', caseId]">&larr; Back to case</a>
-      <h2>Forms &amp; Package — Mapping Review</h2>
+      <h1 class="page-title">Forms &amp; Package</h1>
+      <p class="page-subtitle">Review mapped data, generate draft forms, and approve the package</p>
     </div>
   </div>
 
@@ -16,10 +17,10 @@
   <div *ngIf="error" class="alert alert-error">{{ error }}</div>
 
   <!-- Profile selection -->
-  <section class="panel">
+  <section class="card panel">
     <h3>1. Select a package profile</h3>
-    <div *ngIf="loadingProfiles" class="muted">Loading profiles…</div>
-    <div *ngIf="!loadingProfiles && profiles.length === 0" class="muted">
+    <div *ngIf="loadingProfiles" class="text-muted">Loading profiles…</div>
+    <div *ngIf="!loadingProfiles && profiles.length === 0" class="text-muted">
       No active package profiles are available for this case type yet.
     </div>
     <div class="profile-grid">
@@ -31,8 +32,8 @@
         (click)="selectProfile(p.id)">
         <div class="profile-name">{{ p.displayName }}</div>
         <div class="profile-meta">
-          <span class="badge">{{ p.profileCode }}</span>
-          <span *ngIf="p.jurisdiction" class="badge">{{ p.jurisdiction }}</span>
+          <span class="badge badge-neutral">{{ p.profileCode }}</span>
+          <span *ngIf="p.jurisdiction" class="badge badge-neutral">{{ p.jurisdiction }}</span>
         </div>
         <div class="profile-counts">
           {{ p.formCount }} form(s) · {{ p.documentRequirementCount }} document requirement(s)
@@ -42,18 +43,18 @@
     </div>
   </section>
 
-  <div *ngIf="loadingPreview" class="muted">Building mapping preview…</div>
+  <div *ngIf="loadingPreview" class="text-muted">Building mapping preview…</div>
 
   <ng-container *ngIf="preview && !loadingPreview">
 
     <!-- Snapshot summary -->
-    <section class="panel">
-      <h3>2. Canonical data snapshot</h3>
+    <section class="card panel">
+      <h3>2. Case data snapshot</h3>
       <div class="summary-row">
-        <span class="badge badge-ok">{{ preview.snapshot.values.length }} fields</span>
-        <span class="badge" [class.badge-warn]="reviewCount() > 0">{{ reviewCount() }} need review</span>
-        <span class="badge" [class.badge-error]="missingCount() > 0">{{ missingCount() }} missing</span>
-        <span class="badge" [class.badge-error]="preview.snapshot.conflicts.length > 0">
+        <span class="badge badge-success">{{ preview.snapshot.values.length }} fields</span>
+        <span class="badge badge-neutral" [class.badge-warning]="reviewCount() > 0">{{ reviewCount() }} need review</span>
+        <span class="badge badge-neutral" [class.badge-danger]="missingCount() > 0">{{ missingCount() }} missing</span>
+        <span class="badge badge-neutral" [class.badge-danger]="preview.snapshot.conflicts.length > 0">
           {{ preview.snapshot.conflicts.length }} conflict(s)
         </span>
       </div>
@@ -77,17 +78,17 @@
             </td>
             <td>
               <span *ngIf="v.present">{{ v.sensitive ? '••• ' + (v.value || '') : v.value }}</span>
-              <span *ngIf="!v.present" class="muted">—</span>
+              <span *ngIf="!v.present" class="text-muted">—</span>
             </td>
             <td>
               <div>{{ selectedSourceLabel(v) }}</div>
               <div *ngIf="v.sources.length > 1" class="field-key">{{ v.sources.length }} candidate sources</div>
             </td>
             <td>
-              <span *ngIf="v.conflict" class="badge badge-error">Conflict</span>
-              <span *ngIf="!v.conflict && v.reviewRequired" class="badge badge-warn">Review</span>
-              <span *ngIf="!v.reviewRequired && v.present" class="badge badge-ok">OK</span>
-              <span *ngIf="!v.present" class="badge badge-error">Missing</span>
+              <span *ngIf="v.conflict" class="badge badge-danger">Conflict</span>
+              <span *ngIf="!v.conflict && v.reviewRequired" class="badge badge-warning">Review</span>
+              <span *ngIf="!v.reviewRequired && v.present" class="badge badge-success">OK</span>
+              <span *ngIf="!v.present" class="badge badge-danger">Missing</span>
             </td>
           </tr>
         </tbody>
@@ -95,10 +96,10 @@
     </section>
 
     <!-- Per-form mapped fields -->
-    <section class="panel">
+    <section class="card panel">
       <div class="section-head">
         <h3>3. Mapped form fields</h3>
-        <button type="button" class="btn-primary"
+        <button type="button" class="btn btn-primary btn-sm"
                 [disabled]="!selectedProfileId || generating"
                 (click)="generateDrafts()">
           {{ generating ? 'Generating…' : 'Generate draft forms' }}
@@ -114,18 +115,18 @@
             <span *ngIf="form.editionLabel" class="field-key">ed. {{ form.editionLabel }}</span>
           </div>
           <div>
-            <span *ngIf="form.mappingStatus" class="badge badge-ok">mapping v{{ form.mappingVersion }} · {{ form.mappingStatus }}</span>
-            <span *ngIf="isAutoFillable(form)" class="badge badge-ok">Auto-fill</span>
-            <span *ngIf="!isAutoFillable(form)" class="badge badge-warn">Manual upload</span>
+            <span *ngIf="form.mappingStatus" class="badge badge-success">Mapping v{{ form.mappingVersion }} · {{ formatEnum(form.mappingStatus) }}</span>
+            <span *ngIf="isAutoFillable(form)" class="badge badge-success">Auto-fill</span>
+            <span *ngIf="!isAutoFillable(form)" class="badge badge-warning">Manual upload</span>
           </div>
         </div>
 
         <!-- Manual-upload path for forms that cannot be auto-filled (XFA/certified/no mapping) -->
         <div *ngIf="!isAutoFillable(form)" class="upload-row">
           <span class="upload-hint">
-            This form can't be auto-filled. Fill the official {{ form.formCode }} in Adobe, then upload it:
+            This form can't be auto-filled. Fill the official {{ form.formCode }} in Adobe Acrobat, then upload it:
           </span>
-          <label class="upload-btn">
+          <label class="btn btn-primary btn-sm">
             <input type="file" accept="application/pdf" hidden
                    [disabled]="uploadingFormId === form.formDefinitionId"
                    (change)="uploadFilledForm(form, $event)">
@@ -133,9 +134,9 @@
           </label>
         </div>
 
-        <div *ngIf="form.diagnostic" class="alert alert-warn">{{ form.diagnostic }}</div>
+        <div *ngIf="form.diagnostic" class="alert alert-warning">{{ form.diagnostic }}</div>
 
-        <div *ngIf="form.unmappedRequiredFieldNames.length > 0" class="alert alert-warn">
+        <div *ngIf="form.unmappedRequiredFieldNames.length > 0" class="alert alert-warning">
           Required PDF fields with no mapping:
           <strong>{{ form.unmappedRequiredFieldNames.join(', ') }}</strong>
         </div>
@@ -144,7 +145,7 @@
           <thead>
             <tr>
               <th>PDF field</th>
-              <th>Canonical key</th>
+              <th>Data field</th>
               <th>Transform</th>
               <th>Resolved value</th>
               <th>Status</th>
@@ -157,10 +158,10 @@
                 <div class="field-key">{{ f.pdfFieldName }}<span *ngIf="f.requiredForPackage"> · required</span></div>
               </td>
               <td class="field-key">{{ f.canonicalFieldKey }}</td>
-              <td>{{ f.transformType }}</td>
+              <td>{{ formatEnum(f.transformType) }}</td>
               <td>
                 <span *ngIf="f.present">{{ f.resolvedValue }}</span>
-                <span *ngIf="!f.present" class="muted">—</span>
+                <span *ngIf="!f.present" class="text-muted">—</span>
                 <div *ngIf="f.diagnostic" class="field-key diag">{{ f.diagnostic }}</div>
               </td>
               <td><span [class]="statusClass(f.status)">{{ statusLabel(f.status) }}</span></td>
@@ -170,19 +171,19 @@
       </div>
     </section>
 
-    <p class="muted generated-at">Preview generated {{ preview.generatedAt }}</p>
+    <p class="text-muted generated-at">Preview generated {{ preview.generatedAt | date:'MMM d, yyyy h:mm a' }}</p>
 
     <!-- Validation & readiness -->
-    <section class="panel">
+    <section class="card panel">
       <h3>4. Validation &amp; readiness</h3>
       <app-validation-readiness [caseId]="caseId" [packageProfileId]="selectedProfileId"></app-validation-readiness>
     </section>
   </ng-container>
 
   <!-- Generated drafts (persist independently of the preview) -->
-  <section class="panel" *ngIf="activeDrafts().length > 0">
+  <section class="card panel" *ngIf="activeDrafts().length > 0">
     <h3>5. Generated draft forms</h3>
-    <p class="disclaimer-inline">Draft PDFs are filled from mapped data and are <strong>not approved for filing</strong>. Approval &amp; packaging arrive in a later milestone.</p>
+    <p class="disclaimer-inline">Draft PDFs are filled from mapped data and are <strong>not approved for filing</strong>. Build and approve the package in step 6.</p>
     <table class="data-table">
       <thead>
         <tr>
@@ -201,16 +202,16 @@
             <div class="field-key">{{ d.formDisplayName }}<span *ngIf="d.mappingVersion"> · mapping v{{ d.mappingVersion }}</span></div>
           </td>
           <td>
-            <span class="badge" [class.badge-ok]="d.origin === 'UPLOADED'">{{ originLabel(d.origin) }}</span>
+            <span class="badge badge-neutral" [class.badge-success]="d.origin === 'UPLOADED'">{{ originLabel(d.origin) }}</span>
           </td>
-          <td><span [class]="draftStatusClass(d.status)">{{ d.status }}</span></td>
+          <td><span [class]="draftStatusClass(d.status)">{{ formatEnum(d.status) }}</span></td>
           <td>
             <span *ngIf="d.originalFileName" class="field-key">{{ d.originalFileName }}</span>
             <span *ngIf="!d.originalFileName && d.fileName" class="field-key">{{ d.fileName }}</span>
-            <span *ngIf="!d.fileName && !d.originalFileName" class="muted">—</span>
+            <span *ngIf="!d.fileName && !d.originalFileName" class="text-muted">—</span>
           </td>
           <td>
-            <div>{{ d.generatedAt }}</div>
+            <div>{{ d.generatedAt | date:'MMM d, yyyy h:mm a' }}</div>
             <div class="field-key">{{ d.generatedBy }}</div>
           </td>
           <td class="actions">
@@ -223,7 +224,7 @@
   </section>
 
   <!-- Package assembly & approval (Milestone 5) -->
-  <section class="panel" *ngIf="selectedProfileId">
+  <section class="card panel" *ngIf="selectedProfileId">
     <h3>6. Submission package &amp; approval</h3>
     <app-package-approval [caseId]="caseId" [packageProfileId]="selectedProfileId"></app-package-approval>
   </section>

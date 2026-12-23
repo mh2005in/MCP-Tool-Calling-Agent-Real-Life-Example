@@ -4,7 +4,7 @@
       <span class="material-icons-outlined">arrow_back</span> Back to Clients
     </a>
     <h1>{{ isEdit ? 'Edit Client' : 'New Client' }}</h1>
-    <p class="text-secondary" *ngIf="isEdit && client.clientNumber">Client # {{ client.clientNumber }}</p>
+    <p class="text-secondary" *ngIf="isEdit && client.clientNumber">Client #{{ client.clientNumber }}</p>
   </div>
 </div>
 
@@ -64,7 +64,7 @@
     <h2 class="section-title mt-xl">Contact Information</h2>
     <div class="form-group">
       <label class="form-label">Email *</label>
-      <input type="email" class="form-control" [(ngModel)]="client.email" placeholder="client@email.com"
+      <input type="email" class="form-control" [(ngModel)]="client.email" placeholder="client@example.com"
              [class.input-error]="duplicateEmail">
       <div class="field-error" *ngIf="duplicateEmail">
         <span class="material-icons-outlined">error_outline</span>

@@ -9,7 +9,7 @@
   <div class="error-banner" *ngIf="error">
     <span class="material-icons-outlined">error_outline</span>
     <span>{{ error }}</span>
-    <button class="btn-icon" (click)="error = ''"><span class="material-icons-outlined">close</span></button>
+    <button class="btn-icon" (click)="error = ''" title="Dismiss"><span class="material-icons-outlined">close</span></button>
   </div>
 
   <div class="approval-layout" *ngIf="!loading">
@@ -71,13 +71,13 @@
       <div class="checklist-groups" *ngIf="groups.length > 0">
         <div class="checklist-group card" *ngFor="let group of groups">
           <div class="group-header" (click)="toggleGroup(group)">
-            <div class="group-title">
+            <button type="button" class="group-title" [attr.aria-expanded]="group.expanded">
               <span class="material-icons-outlined expand-icon">
                 {{ group.expanded ? 'expand_more' : 'chevron_right' }}
               </span>
-              <h4>{{ group.category }}</h4>
+              <span class="group-name">{{ group.category }}</span>
               <span class="group-count">{{ group.items.length }}</span>
-            </div>
+            </button>
             <button class="btn btn-sm btn-secondary" (click)="$event.stopPropagation(); reviewAll(group)">
               {{ isGroupAllReviewed(group) ? 'Unmark All' : 'Review All' }}
             </button>
@@ -87,7 +87,6 @@
               <div class="review-checkbox">
                 <label class="checkbox-wrapper">
                   <input type="checkbox" [checked]="item.reviewed" (change)="toggleReviewed(item)" />
-                  <span class="checkmark"></span>
                 </label>
               </div>
               <div class="item-content">

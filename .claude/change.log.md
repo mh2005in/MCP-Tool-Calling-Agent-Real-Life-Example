@@ -18,6 +18,20 @@
 
 ## Unreleased
 
+### 2026-12-23 · `FIX` `DOCS` · UI design and wording pass
+
+**Requirements moved:** `DR-15` → `VERIFIED`; `F41-13` stays `PARTIAL` (entry point added; tabbed shell and status card remain); `DR-14` stays `OPEN` (first two frontend test files, utilities only).
+
+- **Navigation.** Case detail links to Forms & Package, and the admin sidebar links to the Form Catalogue; nothing linked to either page before. The external party portal no longer shows the staff sidebar. "Manage Templates" is hidden from non-admins.
+- **Wording.** "Sign Off & Submit" is now "Sign Off & Mark as Submitted", with a note that ImmiAuto does not file applications. Enum codes, service types, and expiry counts are formatted in one place, `core/util/label.util.ts`. Checklist items can now show and be set to all 11 document statuses.
+- **Visual.** Muted text, warning, and primary-button colours now meet 4.5:1 contrast. The four forms screens use the shared theme. Icon-only buttons are labelled, and clickable rows and cards work from the keyboard.
+- **Uploads.** nginx now accepts request bodies up to 50 MB. Its 1 MB default was rejecting larger documents before they reached the backend's 20 MB check.
+- **Stale comments.** Java and TypeScript comments that described Microsoft Entra now describe Keycloak ([ADR-001](design/ADR-001-keycloak-over-entra.md)).
+
+**Not verified:** the signed-in screens were built and deployed but not checked in a browser.
+
+**Files:** `frontend/src/**`, `frontend/nginx.conf`, `frontend/package.json`; comments in `backend/` and `MCPServer/`.
+
 ### 2026-08-24 · `AUDIT` `DOCS` · Re-verification and rewrite of the tracking documents
 
 **Requirements moved:** `BL-03` → `VERIFIED`; `F41-03`…`F41-11` → `VERIFIED` (9); `F41-01`, `F41-13` → `PARTIAL`; `DR-01` → `SUPERSEDED`; `DR-12`…`DR-15` created. **No application code was touched.**

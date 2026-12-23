@@ -2,10 +2,11 @@
   <div class="pipeline">
     <div class="pipeline-step" *ngFor="let stage of stages; let i = index; let last = last">
       <div class="step-connector" *ngIf="!last" [ngClass]="stageState(i) === 'completed' ? 'completed' : ''"></div>
-      <div class="step-circle" [ngClass]="stageState(i)" (click)="toggleExpand(stage.key)">
+      <button type="button" class="step-circle" [ngClass]="stageState(i)" (click)="toggleExpand(stage.key)"
+              [attr.aria-label]="stage.label" [attr.aria-expanded]="expandedStage === stage.key">
         <span class="material-icons-outlined" *ngIf="stageState(i) === 'completed'">check</span>
         <span class="material-icons-outlined" *ngIf="stageState(i) !== 'completed'">{{ stage.icon }}</span>
-      </div>
+      </button>
       <span class="step-label" [class.current-label]="stageState(i) === 'current'">{{ stage.label }}</span>
     </div>
   </div>
@@ -144,15 +145,16 @@
           <input type="checkbox" [(ngModel)]="signoffConfirmed">
           I confirm this application is ready for submission
         </label>
+        <p class="stage-desc">This only updates the case status. ImmiAuto does not file the application: submit it yourself through the official government portal.</p>
         <button class="btn btn-primary" (click)="signOffAndSubmit()" [disabled]="!signoffConfirmed || signingOff">
           <span class="material-icons-outlined">verified</span>
-          {{ signingOff ? 'Signing off...' : 'Sign Off & Submit' }}
+          {{ signingOff ? 'Signing off...' : 'Sign Off & Mark as Submitted' }}
         </button>
       </div>
 
       <div class="signed-off-notice" *ngIf="case.consultantSignedOff">
         <span class="material-icons-outlined text-success">check_circle</span>
-        <span>Application signed off and submitted{{ case.finalReviewedAt ? ' on ' + (case.finalReviewedAt | date:'MMM d, yyyy') : '' }}</span>
+        <span>Application signed off and marked as submitted{{ case.finalReviewedAt ? ' on ' + (case.finalReviewedAt | date:'MMM d, yyyy') : '' }}</span>
       </div>
     </ng-container>
 

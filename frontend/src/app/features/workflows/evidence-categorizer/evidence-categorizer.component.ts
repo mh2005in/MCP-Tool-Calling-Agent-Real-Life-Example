@@ -2,6 +2,7 @@ import { Component, Input, OnInit } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
 import { ApiService } from '../../../core/services/api.service';
+import { formatEnum } from '../../../core/util/label.util';
 import { CaseDocument } from '../../../core/models/document.model';
 import { DocumentStatus } from '../../../core/models/checklist.model';
 
@@ -49,6 +50,8 @@ export class EvidenceCategorizerComponent implements OnInit {
   };
 
   categories: EvidenceCategory[] = [];
+
+  readonly formatEnum = formatEnum;
 
   constructor(private api: ApiService) {}
 
