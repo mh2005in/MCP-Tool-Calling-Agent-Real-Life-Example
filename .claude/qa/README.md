@@ -8,7 +8,7 @@ and whether a gate passed.
 
 ## Why this folder is load-bearing here
 
-`DR-10` — **6 test files** covering ~30 services and 17 controllers — is the single largest risk in
+`DR-10` — **9 test files** covering ~30 services and 17 controllers — is the single largest risk in
 the portfolio. Every refactor is unverifiable until it is fixed. QA is not a phase at the end of this
 project; it is the thing that makes the other phases safe.
 

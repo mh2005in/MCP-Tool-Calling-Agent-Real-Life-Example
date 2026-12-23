@@ -55,7 +55,7 @@ Never copy a method between services.
 - **If an existing endpoint already does this, ask before creating a new one.**
 - **Ignore the MCP controller when deduplicating** — it is intentionally a parallel surface.
 - Changing an endpoint means changing the frontend too — flag it (that half belongs to `frontend-feature`).
-- **Routing:** controllers use `ApiPaths` constants and live under `/v1`. `server.servlet.context-path=/api`, so a controller mapping `/api` resolves to `/api/api/…`. Three controllers already have this bug (`DR-04`) — **never copy that pattern.**
+- **Routing:** controllers use `ApiPaths` constants and live under `/v1`. `server.servlet.context-path=/api`, so a controller mapping `/api` resolves to `/api/api/…`. Three controllers had this bug until it was fixed as `DR-04` — **never reintroduce it.**
 
 ### Mapping (CLAUDE.md §4)
 

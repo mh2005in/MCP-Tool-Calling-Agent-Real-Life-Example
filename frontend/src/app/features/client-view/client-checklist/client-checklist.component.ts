@@ -1,9 +1,9 @@
 import { Component, OnInit } from '@angular/core';
 import { CommonModule } from '@angular/common';
+import { HttpErrorResponse } from '@angular/common/http';
 import { ActivatedRoute } from '@angular/router';
 import { ApiService } from '../../../core/services/api.service';
-import { ClientChecklistResponse, ChecklistItem, DocumentStatus } from '../../../core/models/checklist.model';
-import { CaseDocument } from '../../../core/models/document.model';
+import { ClientChecklistResponse, ClientChecklistItem, DocumentStatus } from '../../../core/models/checklist.model';
 
 @Component({
   selector: 'app-client-checklist',
@@ -14,15 +14,16 @@ import { CaseDocument } from '../../../core/models/document.model';
 })
 export class ClientChecklistComponent implements OnInit {
   checklist: ClientChecklistResponse | null = null;
-  groups: { category: string; items: ChecklistItem[] }[] = [];
+  groups: { category: string; items: ClientChecklistItem[] }[] = [];
   loading = true;
   error = '';
+  uploadError = '';
 
   uploadingItemId: string | null = null;
   dragOver = false;
   generalUploading = false;
 
-  private caseId = '';
+  private token = '';
 
   private readonly uploadableStatuses: DocumentStatus[] = [
     'NOT_UPLOADED', 'REJECTED', 'EXPIRED', 'CLIENT_ACTION_NEEDED', 'INCORRECT_DOCUMENT'
@@ -31,27 +32,29 @@ export class ClientChecklistComponent implements OnInit {
   constructor(private api: ApiService, private route: ActivatedRoute) {}
 
   ngOnInit() {
-    this.caseId = this.route.snapshot.paramMap.get('caseId') || '';
+    this.token = this.route.snapshot.paramMap.get('token') || '';
     this.loadChecklist();
   }
 
   private loadChecklist() {
     this.loading = true;
-    this.api.getClientChecklist(this.caseId).subscribe({
+    this.api.getClientChecklist(this.token).subscribe({
       next: (data) => {
         this.checklist = data;
         this.groupItems(data.items);
         this.loading = false;
       },
-      error: () => {
-        this.error = 'Unable to load checklist. Please contact your consultant.';
+      error: (err: HttpErrorResponse) => {
+        this.error = err.status === 403
+          ? 'This link is invalid or has expired. Please ask your consultant for a new one.'
+          : 'Unable to load your checklist. Please try again later.';
         this.loading = false;
       }
     });
   }
 
-  private groupItems(items: ChecklistItem[]) {
-    const map = new Map<string, ChecklistItem[]>();
+  private groupItems(items: ClientChecklistItem[]) {
+    const map = new Map<string, ClientChecklistItem[]>();
     for (const item of items) {
       const cat = item.category || 'Other';
       if (!map.has(cat)) map.set(cat, []);
@@ -65,28 +68,29 @@ export class ClientChecklistComponent implements OnInit {
     return Math.round((this.checklist.completedItems / this.checklist.totalItems) * 100);
   }
 
-  canUpload(item: ChecklistItem): boolean {
+  canUpload(item: ClientChecklistItem): boolean {
     return this.uploadableStatuses.includes(item.status);
   }
 
-  onFileSelected(event: Event, item: ChecklistItem) {
+  onFileSelected(event: Event, item: ClientChecklistItem) {
     const input = event.target as HTMLInputElement;
     if (!input.files?.length) return;
     this.uploadFileForItem(input.files[0], item);
     input.value = '';
   }
 
-  uploadFileForItem(file: File, item: ChecklistItem) {
-    if (!this.caseId || !item.id) return;
+  uploadFileForItem(file: File, item: ClientChecklistItem) {
+    if (!this.token) return;
+    this.uploadError = '';
     this.uploadingItemId = item.id;
-    this.api.uploadDocument(this.caseId, file, item.category, item.documentName).subscribe({
+    this.api.uploadClientDocument(this.token, file, item.id).subscribe({
       next: () => {
         this.uploadingItemId = null;
         this.loadChecklist();
       },
-      error: () => {
+      error: (err: HttpErrorResponse) => {
         this.uploadingItemId = null;
-        this.error = 'Upload failed. Please try again or contact your consultant.';
+        this.showUploadError(err);
       }
     });
   }
@@ -108,7 +112,7 @@ export class ClientChecklistComponent implements OnInit {
     event.stopPropagation();
     this.dragOver = false;
     const files = event.dataTransfer?.files;
-    if (!files?.length || !this.caseId) return;
+    if (!files?.length || !this.token) return;
     this.uploadGeneral(files[0]);
   }
 
@@ -120,17 +124,24 @@ export class ClientChecklistComponent implements OnInit {
   }
 
   private uploadGeneral(file: File) {
+    this.uploadError = '';
     this.generalUploading = true;
-    this.api.uploadDocument(this.caseId, file).subscribe({
+    this.api.uploadClientDocument(this.token, file).subscribe({
       next: () => {
         this.generalUploading = false;
         this.loadChecklist();
       },
-      error: () => {
+      error: (err: HttpErrorResponse) => {
         this.generalUploading = false;
-        this.error = 'Upload failed. Please try again or contact your consultant.';
+        this.showUploadError(err);
       }
     });
+  }
+
+  private showUploadError(err: HttpErrorResponse) {
+    this.uploadError = err.status === 400 || err.status === 403
+      ? err.error?.message
+      : 'Upload failed. Please try again or contact your consultant.';
   }
 
   statusIcon(status: DocumentStatus): string {

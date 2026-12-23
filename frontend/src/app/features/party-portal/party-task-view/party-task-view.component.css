@@ -156,6 +156,9 @@
 
 .task-note .material-icons-outlined { font-size: 14px; }
 
+/* Shown under the item whose upload failed */
+.upload-error { font-size: 0.78rem; color: var(--color-danger); }
+
 /* Task actions */
 .task-actions {
   display: flex;

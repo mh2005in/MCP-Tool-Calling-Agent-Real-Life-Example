@@ -2,6 +2,7 @@ package com.immiauto.controller;
 
 import java.util.UUID;
 
+import com.immiauto.constants.ApiPaths;
 import com.immiauto.dto.*;
 import com.immiauto.service.*;
 import jakarta.validation.Valid;
@@ -14,7 +15,7 @@ import java.util.List;
 import java.util.Map;
 
 @RestController
-@RequestMapping("/api/cases/{caseId}")
+@RequestMapping(ApiPaths.WORKFLOW_CONTROLLER)
 @RequiredArgsConstructor
 @PreAuthorize("@consultantAccess.canAccessCase(#caseId)")
 public class WorkflowController {

@@ -56,8 +56,11 @@ export class CaseDetailComponent implements OnInit {
   expiryAlerts: ExpiryAlert[] = [];
   consistencyIssues: ConsistencyIssue[] = [];
   parties: PartyProfile[] = [];
+  issuedLink: { tab: string; recipient: string; url: string; expiresAt: string } | null = null;
+  linkCopied = false;
+  linkError = '';
   showAddParty = false;
-  newParty: Partial<PartyProfile> = { partyType: 'HOST', fullName: '', email: '', portalEnabled: false };
+  newParty: Partial<PartyProfile> = { partyType: 'HOST', fullName: '', email: '' };
 
   consultantId = '';
   private caseId = '';
@@ -119,15 +122,87 @@ export class CaseDetailComponent implements OnInit {
 
   addParty() {
     if (!this.newParty.fullName) return;
-    this.api.createParty(this.caseId, this.newParty as PartyProfile).subscribe(() => {
+    this.api.createParty(this.caseId, { ...this.newParty, portalEnabled: false } as PartyProfile).subscribe(() => {
       this.showAddParty = false;
-      this.newParty = { partyType: 'HOST', fullName: '', email: '', portalEnabled: false };
+      this.newParty = { partyType: 'HOST', fullName: '', email: '' };
       this.loadParties();
     });
   }
 
   deleteParty(id: string) {
+    this.issuedLink = null;
     this.api.deleteParty(id).subscribe(() => this.loadParties());
+  }
+
+  hasActiveLink(party: PartyProfile): boolean {
+    return party.portalEnabled && party.linkStatus === 'ACTIVE';
+  }
+
+  inactiveLinkLabel(party: PartyProfile): string {
+    if (party.linkStatus === 'EXPIRED') return 'Link expired';
+    if (party.linkStatus === 'REVOKED') return 'Link revoked';
+    return party.linkStatus === 'ACTIVE' ? 'Portal off' : 'No link';
+  }
+
+  issuePartyLink(party: PartyProfile) {
+    if (this.hasActiveLink(party) && !confirm(`Replace the link for ${party.fullName}? The current link will stop working.`)) return;
+    this.linkError = '';
+    this.api.issuePartyLink(party.id).subscribe({
+      next: link => {
+        this.showIssuedLink('parties', party.fullName, `/party/${link.token}`, link.expiresAt);
+        this.loadParties();
+      },
+      error: () => this.linkError = 'The link could not be created. Please try again.'
+    });
+  }
+
+  revokePartyLink(party: PartyProfile) {
+    if (!confirm(`Revoke the link for ${party.fullName}? They will lose access immediately.`)) return;
+    this.linkError = '';
+    this.api.revokePartyLink(party.id).subscribe({
+      next: () => {
+        this.issuedLink = null;
+        this.loadParties();
+      },
+      error: () => this.linkError = 'The link could not be revoked. Please try again.'
+    });
+  }
+
+  issueClientLink() {
+    if (this.caseData?.clientLinkStatus === 'ACTIVE' && !confirm('Replace the client link? The current link will stop working.')) return;
+    this.linkError = '';
+    this.api.issueClientLink(this.caseId).subscribe({
+      next: link => {
+        this.showIssuedLink('checklist', this.caseData?.clientName || 'the client', `/client/checklist/${link.token}`, link.expiresAt);
+        this.loadCase();
+      },
+      error: () => this.linkError = 'The link could not be created. Please try again.'
+    });
+  }
+
+  revokeClientLink() {
+    if (!confirm('Revoke the client link? The client will lose access immediately.')) return;
+    this.linkError = '';
+    this.api.revokeClientLink(this.caseId).subscribe({
+      next: () => {
+        this.issuedLink = null;
+        this.loadCase();
+      },
+      error: () => this.linkError = 'The link could not be revoked. Please try again.'
+    });
+  }
+
+  private showIssuedLink(tab: string, recipient: string, path: string, expiresAt: string) {
+    this.linkCopied = false;
+    this.issuedLink = { tab, recipient, url: window.location.origin + path, expiresAt };
+  }
+
+  copyIssuedLink() {
+    if (!this.issuedLink) return;
+    navigator.clipboard.writeText(this.issuedLink.url).then(
+      () => this.linkCopied = true,
+      () => this.linkError = 'The link could not be copied. Select it and copy it by hand.'
+    );
   }
 
   acknowledgeAlert(id: string) {

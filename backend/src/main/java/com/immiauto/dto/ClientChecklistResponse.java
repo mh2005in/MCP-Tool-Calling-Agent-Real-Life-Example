@@ -10,7 +10,7 @@ public class ClientChecklistResponse {
     @Builder.Default
     private String disclaimer = ComplianceConstants.CLIENT_CHECKLIST_DISCLAIMER;
 
-    private List<ChecklistItemDto> items;
+    private List<ClientChecklistItemDto> items;
     private long totalItems;
     private long completedItems;
     private long missingItems;

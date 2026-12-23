@@ -17,7 +17,7 @@
 | --- | --- |
 | **Baseline health** | 🟢 **Strong.** All four P0 validation defects and all five Critical security findings from the signed-off audits are genuinely fixed in code. |
 | **Biggest correction this run** | 🔵 **Section 4.1 Milestone 5 is complete, not outstanding.** Nine items previously recorded `OPEN` are delivered. Package assembly, the approval gate, the zip, issue resolution, and secured download all exist. |
-| **Biggest exposure** | 🔴 **Test coverage — 6 backend/MCP files and 2 frontend files** for 37 services, 17 controllers, and 27 components. Every refactor from here is unverifiable, and the nine newly-confirmed `F41` items have no test proving they behave. |
+| **Biggest exposure** | 🔴 **Test coverage — 9 backend/MCP files and 2 frontend files** for 37 services, 17 controllers, and 27 components. Every refactor from here is unverifiable, and the nine newly-confirmed `F41` items have no test proving they behave. |
 | **Nearest value** | 🟡 **Section 4.1 needs five items, not thirteen** — `F41-01` classification, `F41-02` fallback, `F41-12` admin editors, `F41-13` workspace shell, and `GAP-09` governance. |
 | **Hard blocker** | ⛔ **`F41-14`** — filling real IRCC forms is proven impossible with PDFBox. Needs a licensing decision (`D-1`), not engineering. |
 | **Open decisions** | **5 open of 6** — `D-1`…`D-4`, `D-6`. `D-5` is decided. |
@@ -29,16 +29,16 @@
 | Group | Total | ✅ Verified | 🟡 Partial | ⬜ Open | ⛔ Blocked | ⏭ Superseded |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: |
 | `BL-*` Baseline | 12 | 11 | 1 | — | — | — |
-| `DR-*` Drift | 15 | 1 | — | 12 | — | 2 |
+| `DR-*` Drift | 15 | 3 | — | 10 | — | 2 |
 | `F41-*` Section 4.1 | 14 | 9 | 2 | 2 | 1 | — |
 | `SEC-*` Phase-4 hardening | 16 | — | 5 | 11 | — | — |
 | `GAP-*` Phase 5 domains | 17 | — | 7 | 10 | — | — |
-| **Total** | **74** | **21** | **15** | **35** | **1** | **2** |
+| **Total** | **74** | **23** | **15** | **33** | **1** | **2** |
 
 ```
-Verified  ████████████                               21  (28%)
+Verified  ██████████████                             23  (31%)
 Partial   █████████                                  15  (20%)
-Open      ██████████████████████                     35  (47%)
+Open      █████████████████████                      33  (45%)
 Blocked   ▌                                           1   (1%)
 Superseded█                                           2   (3%)
 ```
@@ -81,17 +81,17 @@ backlog document and reading `CasePackageService`.
 
 ---
 
-## 4. Drift (`DR-*`) — 12 open 🔴
+## 4. Drift (`DR-*`) — 10 open 🔴
 
 Ordered by severity. **This is Phase 0.5** and the cheapest work in the portfolio.
 Breakdown: [`plan/phase-0.5-drift.md`](plan/phase-0.5-drift.md).
 
 | ID | Finding | Sev | Status | Where |
 | --- | --- | --- | --- | --- |
-| `DR-04` | `AutomationController` :16, `PartyPortalController` :14, `WorkflowController` :17 map `/api` under context-path `/api` → `/api/api/…`, bypassing the `/v1/**` matcher | 🔴 High | ⬜ `OPEN` | 3 controllers — the backlog listed one |
-| `DR-05` | Party-portal `accessToken` never expires and cannot be revoked | 🔴 High | ⬜ `OPEN` | `entity/PartyProfile.java` :34 |
+| `DR-04` | `AutomationController`, `PartyPortalController`, `WorkflowController` mapped `/api` under context-path `/api` → `/api/api/…` | 🔴 High | ✅ `VERIFIED` | All three under `/v1/**`; `CaseRouteSecurityTest` — 2026-12-23 |
+| `DR-05` | Party-portal token never expired and could not be revoked | 🔴 High | ✅ `VERIFIED` | `PartyPortalService`, `V10`; `PartyPortalServiceTest` — 2026-12-23 |
 | `DR-08` | `show-sql=true` + `format_sql=true` in the **main** profile — bound PII in logs everywhere | 🔴 High | ⬜ `OPEN` | `application.properties` :21-22 |
-| `DR-10` | **6 test files** (2 backend, 4 MCP) for 37 services and 17 controllers; Section 4.1 §9 test plan unwritten | 🔴 High | ⬜ `OPEN` | `backend/src/test`, `MCPServer/src/test` |
+| `DR-10` | **9 test files** (5 backend, 4 MCP) for 37 services and 17 controllers; Section 4.1 §9 test plan unwritten | 🔴 High | ⬜ `OPEN` | `backend/src/test`, `MCPServer/src/test` |
 | `DR-14` | **2 frontend test files** (shared utilities only) for 27 components and a 121-call API service | 🔴 High | ⬜ `OPEN` | `frontend/src` — **new 2026-08-24** |
 | `DR-02` | PNP checklist templates near-empty — 3 seed references | 🟠 Med | ⬜ `OPEN` | `V2__seed_data.sql` |
 | `DR-03` | `length = 15` on 3 number columns — violates CLAUDE.md §7 | 🟠 Med | ⬜ `OPEN` | `Client` :25, `Consultant` :24, `ImmigrationCase` :26 |
@@ -186,7 +186,7 @@ four-way and barcode-aware, "fillable" is a guess.**
 | `GAP-03` | E-signatures & retainer automation | P0 | ⬜ `OPEN` | retainer date + document path only |
 | `GAP-04` | Calendar, booking, deadlines | P1 | ⬜ `OPEN` | case deadline + `Reminder` only |
 | `GAP-05` | Unified communications | P1 | ⬜ `OPEN` | reminder drafting + SMTP config |
-| `GAP-06` | Secure client & third-party portal | P1 | 🟡 `PARTIAL` | unauthenticated token portal + client checklist view; see `DR-05` |
+| `GAP-06` | Secure client & third-party portal | P1 | 🟡 `PARTIAL` | expiring, revocable client and party links; no authenticated client account |
 | `GAP-07` | Document management, OCR, evidence ops | P1 | 🟡 `PARTIAL` | upload, classify, expiry; no OCR/versions/AV |
 | `GAP-08` | Tasks, workflow, collaboration | P1 | ⬜ `OPEN` | checklist items + reminders only |
 | `GAP-09` | Rules, forms & knowledge governance | P1 | 🟡 `PARTIAL` | `BL-06` checklist governance + `FormMappingVersion` lifecycle; no two-person publication, impact analysis, or rollback |
@@ -208,7 +208,7 @@ Counted 2026-08-24. **A count of zero is a finding.**
 | Metric | Count | Δ vs 08-21 | Read |
 | --- | ---: | :---: | --- |
 | Backend entities | **32** | +10 | 21 core + 11 forms — healthy domain model |
-| Backend controllers | 17 | — | 3 mis-routed (`DR-04`) |
+| Backend controllers | 18 | — | All under `/v1/**` since 2026-12-23 (`DR-04`) |
 | Backend services | **37** | +7 | 27 core + 8 forms + 2 security |
 | Backend repositories | **31** | new | |
 | MapStruct mappers | **17** | new | DTO↔entity per CLAUDE.md §4 |
@@ -217,7 +217,7 @@ Counted 2026-08-24. **A count of zero is a finding.**
 | PDF engine classes | 5 | — | `PdfFormEngine` SPI keeps the XFA escape hatch open |
 | Angular components | **27** | +3 | 10 feature areas |
 | Angular services | **2** | new | 121 HTTP calls through `api.service` |
-| PostgreSQL migrations | V1–V9 | — | Current |
+| PostgreSQL migrations | V1–V11 | — | Current |
 | MySQL / MSSQL / Oracle | V1–V2 | — | **Frozen** — decision `D-4` |
 | MCP server classes / tools | 11 / 14 | new | |
 | `@PreAuthorize` usages | **26** | +4 | Authorization present |
@@ -226,7 +226,7 @@ Counted 2026-08-24. **A count of zero is a finding.**
 | `Pageable` usages | **0** | — | 🔴 `DR-07` |
 | Rate-limiting implementations | **0** | — | 🔴 `SEC-06` |
 | Malware-scanning implementations | **0** | — | 🔴 `SEC-08` |
-| Backend + MCP test files | **6** | — | 🔴 `DR-10` |
+| Backend + MCP test files | **9** | — | 🔴 `DR-10` |
 | **Frontend test files** | **2** | new | 🔴 `DR-14` — the single largest risk |
 
 ---
@@ -248,10 +248,8 @@ Counted 2026-08-24. **A count of zero is a finding.**
 
 1. **Build the test foundation** (`DR-10` + `DR-14`) — and note that this got *more* urgent, not less. Nine `F41` items just moved to `VERIFIED` on the strength of code-reading alone; no test proves any of them behave.
 2. **Close the config-hygiene drift in one change** — `DR-08`, `DR-09`, `DR-13`, `DR-12` all live in two properties files. One slice.
-3. **Fix `DR-04`** — three broken routes that also bypass the `/v1/**` security matcher.
-4. **Fix `DR-05`** — permanent unauthenticated case access is the worst single exposure in the portfolio.
-5. **Land `F41-01`** — the correctness gate. Section 4.1 is five items from done, and this is the one that protects trust.
-6. **Answer `D-1`…`D-4`** — four decisions gate Phase 1 and Phase 2 scope.
+3. **Land `F41-01`** — the correctness gate. Section 4.1 is five items from done, and this is the one that protects trust.
+4. **Answer `D-1`…`D-4`** — four decisions gate Phase 1 and Phase 2 scope.
 
 ---
 

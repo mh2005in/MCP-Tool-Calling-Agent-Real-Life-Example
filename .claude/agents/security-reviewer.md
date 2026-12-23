@@ -33,8 +33,6 @@ Confirmed open as of 2026-08-21. **A diff must not worsen any of them, and ideal
 
 | ID | Issue |
 | --- | --- |
-| `DR-04` | `AutomationController`, `PartyPortalController`, `WorkflowController` map `/api` under context-path `/api` → `/api/api/…`, escaping the `/v1/**` matchers |
-| `DR-05` | Party-portal `accessToken` never expires and cannot be revoked |
 | `DR-07` | Zero pagination — every list and search endpoint is unbounded |
 | `DR-08` | `show-sql=true` in the main profile logs bound PII in every environment |
 | `DR-09` | Insecure DB-password fallback when `DB_PASSWORD` is unset |

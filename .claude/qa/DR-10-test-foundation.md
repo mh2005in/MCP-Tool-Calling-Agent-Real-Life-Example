@@ -65,16 +65,17 @@ Per the [`qa/` README](README.md) template. 26 `@PreAuthorize` annotations and n
 - [ ] Cross-consultant access denied on every nested resource — IDOR sweep over `/v1/cases/{caseId}/**`
 - [ ] Admin override works where intended, and **only** there
 - [ ] `DisabledUserFilter` cuts off a disabled consultant on the next request
-- [ ] `/v1/checklist/client/**` is the only permitted anonymous path besides health and docs
-- [ ] Party-portal token access is scoped to its own case (and, after slice 4, expires and revokes)
+- [ ] The `/v1/client-portal/{token}` and `/v1/portal/{token}` routes are the only anonymous paths besides health and docs
+- [x] Client link access is scoped to its own case, expires, and revokes — `ClientPortalServiceTest`
+- [x] Party-portal token access is scoped to its own case and party, expires, and revokes — `PartyPortalServiceTest`
 
 ### 4. Failing-without-the-fix tests, one per drift item
 
 Written as each fix lands (CLAUDE.md §9), not retrofitted.
 
 - [ ] `DR-03` — the three number columns carry no length constraint
-- [ ] `DR-04` — each moved controller resolves under `/v1/**` and is authenticated
-- [ ] `DR-05` — an expired token is refused; a revoked token is refused; the token is absent from responses
+- [x] `DR-04` — each moved controller resolves under `/v1/**` and is authenticated
+- [x] `DR-05` — an expired token is refused; a revoked token is refused; the token is absent from responses
 - [ ] `DR-06` — exactly one CORS configuration is active
 - [ ] `DR-07` — a list endpoint returns a bounded page and honours `Pageable`
 - [ ] `DR-08` — `show-sql` is false under the default profile

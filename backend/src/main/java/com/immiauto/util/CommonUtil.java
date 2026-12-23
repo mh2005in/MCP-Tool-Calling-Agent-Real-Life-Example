@@ -4,18 +4,41 @@ import org.springframework.web.multipart.MultipartFile;
 
 import java.io.IOException;
 import java.io.InputStream;
+import java.nio.charset.StandardCharsets;
 import java.nio.file.Paths;
+import java.security.MessageDigest;
+import java.security.NoSuchAlgorithmException;
+import java.security.SecureRandom;
+import java.util.Base64;
+import java.util.HexFormat;
 import java.util.Map;
 import java.util.Set;
 
 /**
- * Shared file-handling helpers (validation, filename sanitizing, MIME detection).
- * Centralised here so upload flows (documents, generated/uploaded forms) reuse the
- * same rules instead of duplicating them.
+ * Shared helpers: file handling (validation, filename sanitizing, MIME detection), so upload flows
+ * (documents, generated/uploaded forms) reuse the same rules, and link-token generation/hashing.
  */
 public final class CommonUtil {
 
     private CommonUtil() {
+    }
+
+    private static final SecureRandom SECURE_RANDOM = new SecureRandom();
+
+    /** A URL-safe random token with 256 bits of entropy. */
+    public static String newSecureToken() {
+        byte[] bytes = new byte[32];
+        SECURE_RANDOM.nextBytes(bytes);
+        return Base64.getUrlEncoder().withoutPadding().encodeToString(bytes);
+    }
+
+    public static String sha256Hex(String value) {
+        try {
+            byte[] digest = MessageDigest.getInstance("SHA-256").digest(value.getBytes(StandardCharsets.UTF_8));
+            return HexFormat.of().formatHex(digest);
+        } catch (NoSuchAlgorithmException e) {
+            throw new IllegalStateException("SHA-256 is not available", e);
+        }
     }
 
     /** Magic-number signatures for the formats we can verify. */

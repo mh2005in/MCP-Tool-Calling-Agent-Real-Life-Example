@@ -136,6 +136,9 @@
 .party-name { font-weight: 600; font-size: 0.9rem; display: block; }
 .party-meta { font-size: 0.78rem; color: var(--color-text-muted); display: block; }
 .party-badges { flex-shrink: 0; }
+.issued-link { padding: var(--space-md) var(--space-lg); margin-bottom: var(--space-md); }
+.issued-link-row { display: flex; gap: var(--space-sm); margin-bottom: var(--space-sm); }
+.issued-link-row .form-control { flex: 1; }
 
 /* Alerts */
 .alerts-section { margin-bottom: var(--space-xl); }
@@ -176,3 +179,4 @@
   .form-row-3 { grid-template-columns: 1fr; }
   .tabs { overflow-x: auto; }
 }
+.client-link-actions { align-items: center; flex-wrap: wrap; gap: var(--space-sm); }

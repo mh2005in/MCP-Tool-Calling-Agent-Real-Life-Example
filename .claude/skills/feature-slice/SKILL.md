@@ -73,7 +73,7 @@ if the method exists elsewhere, *move* it there, then call it from both places.
 ### 7 · Expose — `backend-feature`
 
 Controller with `@PreAuthorize` and `@Valid`. DTOs only. `ApiPaths` constants under `/v1` — **never**
-map `/api` under a context path of `/api` (that is `DR-04`, present in three controllers already).
+map `/api` under a context path of `/api` (that was `DR-04`, fixed in three controllers).
 
 ### 8 · Consume — `frontend-feature`
 

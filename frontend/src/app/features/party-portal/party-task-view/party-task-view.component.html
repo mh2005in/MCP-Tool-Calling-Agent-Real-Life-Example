@@ -26,8 +26,8 @@
             <span *ngIf="party.organization" class="meta-item">
               <span class="material-icons-outlined">business</span> {{ party.organization }}
             </span>
-            <span *ngIf="party.email" class="meta-item">
-              <span class="material-icons-outlined">email</span> {{ party.email }}
+            <span class="meta-item">
+              <span class="material-icons-outlined">schedule</span> Link expires {{ party.linkExpiresAt | date:'mediumDate' }}
             </span>
           </div>
         </div>
@@ -80,16 +80,18 @@
                 <span class="material-icons-outlined">comment</span>
                 {{ item.consultantReviewNote }}
               </span>
+              <span class="upload-error" role="alert" *ngIf="uploadErrorItemId === item.id">{{ uploadError }}</span>
             </div>
             <div class="task-actions">
               <label
+                *ngIf="item.status !== 'ACCEPTED'"
                 class="upload-btn btn btn-sm"
                 [class.btn-primary]="item.status === 'NOT_UPLOADED' || item.status === 'REJECTED'"
                 [class.btn-secondary]="item.status !== 'NOT_UPLOADED' && item.status !== 'REJECTED'"
               >
                 <span class="material-icons-outlined">upload_file</span>
-                {{ item.status === 'NOT_UPLOADED' ? 'Upload' : 'Re-upload' }}
-                <input type="file" (change)="onFileSelected($event, item)" hidden />
+                {{ uploadingItemId === item.id ? 'Uploading…' : item.status === 'NOT_UPLOADED' ? 'Upload' : 'Re-upload' }}
+                <input type="file" (change)="onFileSelected($event, item)" [disabled]="!!uploadingItemId" hidden />
               </label>
               <span class="required-tag" *ngIf="item.required">Required</span>
               <span class="conditional-tag" *ngIf="item.conditional && !item.required">Conditional</span>

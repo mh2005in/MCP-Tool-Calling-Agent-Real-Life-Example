@@ -12,7 +12,7 @@ import { CaseDocument } from '../models/document.model';
 import { Reminder } from '../models/reminder.model';
 import { Dashboard, OrgDashboard } from '../models/dashboard.model';
 import { ExpiryAlert, ConsistencyIssue, DocumentClassification, PoliceCertificateRequirement, LmiaCompliance } from '../models/automation.model';
-import { PartyProfile } from '../models/party.model';
+import { PartyPortal, PartyPortalItem, PortalLink, PartyProfile } from '../models/party.model';
 import { TravelHistoryEntry, PhysicalPresenceSummary, WorkHistoryEntry, RelationshipTimelineEntry, RecruitmentEvidence, CandidateComparison } from '../models/workflow.model';
 import { PackageProfileSummary, CanonicalDataSnapshot, MappingPreview, CaseFormDraft, PackageReadinessReport, CasePackage, PackageIndex,
   FormDefinition, FormFieldDefinition, FormInspectionResult, PackageProfileAdmin, FormMappingVersion } from '../models/form-automation.model';
@@ -289,8 +289,26 @@ export class ApiService {
   }
 
   // --- Client Checklist (with disclaimer) ---
-  getClientChecklist(caseId: string): Observable<ClientChecklistResponse> {
-    return this.http.get<ClientChecklistResponse>(API_ENDPOINTS.CHECKLIST_CLIENT_VIEW(caseId));
+  issueClientLink(caseId: string): Observable<PortalLink> {
+    return this.http.post<PortalLink>(API_ENDPOINTS.CLIENT_LINK(caseId), null);
+  }
+
+  revokeClientLink(caseId: string): Observable<void> {
+    return this.http.delete<void>(API_ENDPOINTS.CLIENT_LINK(caseId));
+  }
+
+  getClientChecklist(token: string): Observable<ClientChecklistResponse> {
+    return this.http.get<ClientChecklistResponse>(API_ENDPOINTS.CLIENT_PORTAL_BY_TOKEN(token));
+  }
+
+  /** Without an itemId, the file is stored for the consultant to sort. */
+  uploadClientDocument(token: string, file: File, itemId?: string): Observable<unknown> {
+    const formData = new FormData();
+    formData.append('file', file);
+    const url = itemId
+      ? API_ENDPOINTS.CLIENT_PORTAL_ITEM_UPLOAD(token, itemId)
+      : API_ENDPOINTS.CLIENT_PORTAL_UPLOAD(token);
+    return this.http.post(url, formData);
   }
 
   // --- Intake ---
@@ -395,8 +413,22 @@ export class ApiService {
     return this.http.delete<void>(API_ENDPOINTS.PARTY_DELETE(partyId));
   }
 
-  getPortalByToken(token: string): Observable<PartyProfile> {
-    return this.http.get<PartyProfile>(API_ENDPOINTS.PORTAL_BY_TOKEN(token));
+  issuePartyLink(partyId: string): Observable<PortalLink> {
+    return this.http.post<PortalLink>(API_ENDPOINTS.PARTY_PORTAL_LINK(partyId), null);
+  }
+
+  revokePartyLink(partyId: string): Observable<PartyProfile> {
+    return this.http.delete<PartyProfile>(API_ENDPOINTS.PARTY_PORTAL_LINK(partyId));
+  }
+
+  getPortalByToken(token: string): Observable<PartyPortal> {
+    return this.http.get<PartyPortal>(API_ENDPOINTS.PORTAL_BY_TOKEN(token));
+  }
+
+  uploadPortalDocument(token: string, itemId: string, file: File): Observable<PartyPortalItem> {
+    const formData = new FormData();
+    formData.append('file', file);
+    return this.http.post<PartyPortalItem>(API_ENDPOINTS.PORTAL_ITEM_UPLOAD(token, itemId), formData);
   }
 
   // --- Travel History ---

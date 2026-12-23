@@ -76,7 +76,7 @@ export const routes: Routes = [
     loadComponent: () => import('./features/forms-catalogue/forms-catalogue.component').then(m => m.FormsCatalogueComponent)
   },
   {
-    path: 'client/checklist/:caseId',
+    path: 'client/checklist/:token',
     loadComponent: () => import('./features/client-view/client-checklist/client-checklist.component').then(m => m.ClientChecklistComponent)
   },
   {

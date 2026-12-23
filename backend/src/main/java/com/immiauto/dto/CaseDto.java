@@ -4,10 +4,12 @@ import com.immiauto.enums.ApplicantRole;
 import com.immiauto.enums.CaseStatus;
 import com.immiauto.enums.CaseSubtype;
 import com.immiauto.enums.LeadStatus;
+import com.immiauto.enums.PortalLinkStatus;
 import com.immiauto.enums.ServiceType;
 import jakarta.validation.constraints.NotNull;
 import lombok.*;
 
+import java.time.Instant;
 import java.time.LocalDate;
 import java.time.LocalDateTime;
 import java.util.UUID;
@@ -56,6 +58,10 @@ public class CaseDto {
     private LocalDateTime finalReviewedAt;
     private String finalReviewNotes;
     private boolean consultantSignedOff;
+
+    // Client portal link (read-only; the token itself is never returned here)
+    private PortalLinkStatus clientLinkStatus;
+    private Instant clientLinkExpiresAt;
 
     // Computed fields
     private long totalChecklistItems;

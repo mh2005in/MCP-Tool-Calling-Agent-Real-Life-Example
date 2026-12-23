@@ -7,7 +7,7 @@ import { environment } from '../../../environments/environment';
 /**
  * Attaches a Keycloak access token to outgoing backend API calls.
  *
- * Public client-facing views (shared checklist links) are called without a token. For everything
+ * Public views (shared checklist and party portal links) are called without a token. For everything
  * else, the token is refreshed if it expires within 30s, then sent as a Bearer token.
  *
  * If the refresh fails (e.g. the SSO session / refresh token has expired), we re-authenticate the
@@ -16,8 +16,9 @@ import { environment } from '../../../environments/environment';
  */
 export const authInterceptor: HttpInterceptorFn = (req, next) => {
   const isApiCall = req.url.startsWith(environment.apiUrl);
-  const isPublicClientView = req.url.includes('/checklist/client/');
-  if (!isApiCall || isPublicClientView) {
+  const isPublicView = req.url.startsWith(`${environment.apiUrl}/portal/`)
+    || req.url.startsWith(`${environment.apiUrl}/client-portal/`);
+  if (!isApiCall || isPublicView) {
     return next(req);
   }
 

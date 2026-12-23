@@ -1,5 +1,6 @@
 package com.immiauto.entity;
 
+import com.immiauto.enums.PortalLinkStatus;
 import jakarta.persistence.*;
 import lombok.*;
 
@@ -30,12 +31,24 @@ public class PartyProfile extends BaseEntity {
     @Column
     private String organization;
 
-    @Column
-    private String accessToken; // for portal access
+    @Embedded
+    @AttributeOverride(name = "tokenHash", column = @Column(name = "access_token_hash"))
+    @AttributeOverride(name = "expiresAt", column = @Column(name = "token_expires_at"))
+    @AttributeOverride(name = "revokedAt", column = @Column(name = "token_revoked_at"))
+    private PortalLink portalLink;
 
     @Column
     private boolean portalEnabled;
 
     @Column(columnDefinition = "TEXT")
     private String notes;
+
+    public PortalLinkStatus getLinkStatus() {
+        return PortalLink.statusOf(portalLink);
+    }
+
+    /** True only while the link is active and staff have portal access switched on. */
+    public boolean isLinkUsable() {
+        return portalEnabled && getLinkStatus() == PortalLinkStatus.ACTIVE;
+    }
 }

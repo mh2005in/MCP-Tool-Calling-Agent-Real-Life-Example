@@ -20,16 +20,16 @@
 
 ## 0. Where the portfolio stands
 
-**74 requirements. 21 delivered, 15 partial, 35 open, 1 blocked, 2 superseded.**
+**74 requirements. 23 delivered, 15 partial, 33 open, 1 blocked, 2 superseded.**
 
 | Group | Meaning | Total | ✅ | 🟡 | ⬜ | ⛔ | ⏭ |
 | --- | --- | ---: | ---: | ---: | ---: | ---: | ---: |
 | `BL-nn` | **Baseline** — delivered capability, re-verified against code | 12 | 11 | 1 | — | — | — |
-| `DR-nn` | **Drift** — audit finding still open, or a rule the code violates | 15 | — | — | 13 | — | 2 |
+| `DR-nn` | **Drift** — audit finding still open, or a rule the code violates | 15 | 3 | — | 10 | — | 2 |
 | `F41-nn` | **Section 4.1** — IRCC form & package automation | 14 | 9 | 2 | 2 | 1 | — |
 | `SEC-nn` | **Phase-4 hardening** — production-readiness pass (A1–D16) | 16 | — | 5 | 11 | — | — |
 | `GAP-nn` | **Phase 5 gap analysis** — product domains §4.1–4.17 | 17 | — | 7 | 10 | — | — |
-| | **Total** | **74** | **20** | **15** | **36** | **1** | **2** |
+| | **Total** | **74** | **23** | **15** | **33** | **1** | **2** |
 
 **Status vocabulary** (used identically in [status dashboard.md](status%20dashboard.md)):
 
@@ -41,7 +41,7 @@
 | ⛔ `BLOCKED` | Cannot proceed — external dependency or licensing decision | The blocker is a decision `D-n`, not a task |
 | ⏭ `SUPERSEDED` | No longer applicable; a decision replaced it | The decision is recorded in [change.log.md](change.log.md) and an ADR |
 
-> **`VERIFIED` means the code implements it, not that a test proves it.** With 6 backend/MCP tests and
+> **`VERIFIED` means the code implements it, not that a test proves it.** With 9 backend/MCP test files and
 > two frontend test files (`DR-10`, `DR-14`), code-reading is the strongest evidence available. That is the
 > reason the test foundation gates everything downstream rather than being scheduled around.
 
@@ -102,7 +102,7 @@ Capabilities the Completed corpus claimed, re-verified by inspecting code.
 | Audit | Findings | Closed | Still open |
 | --- | --- | ---: | --- |
 | **2.3 Missing Validation** | 4 × P0, 4 × P1 | 7 of 8 | P1-8 upload security — partial, no malware scan (`SEC-08`) |
-| **3.0 Security Audit** | 5 Critical, 4 High, 6 Medium | 6 of 15 | High-6 (`DR-09`, `DR-13`), High-7 (`DR-05`), High-8 (`SEC-08`), Med-10 (`DR-08`), Med-12 (`SEC-06`), Med-13 (`DR-06`), Med-15 (`DR-07`), standards (`DR-03`, `DR-04`) |
+| **3.0 Security Audit** | 5 Critical, 4 High, 6 Medium | 7 of 15 | High-6 (`DR-09`, `DR-13`), High-8 (`SEC-08`), Med-10 (`DR-08`), Med-12 (`SEC-06`), Med-13 (`DR-06`), Med-15 (`DR-07`), standards (`DR-03`) |
 
 **All five Critical findings are genuinely fixed** — the API is an authenticated resource server,
 identity derives from the principal, `mcpApiKey` is gone from code and schema (`V5`), and `logAudit`
@@ -120,10 +120,10 @@ Full breakdown: [`plan/phase-0.5-drift.md`](plan/phase-0.5-drift.md).
 
 | ID | Finding | Evidence | Acceptance |
 | --- | --- | --- | --- |
-| `DR-04` | Three controllers map `@RequestMapping("/api…")` under `server.servlet.context-path=/api`, resolving to `/api/api/…` — and so bypass the `/v1/**` security matcher | `AutomationController` :16, `PartyPortalController` :14, `WorkflowController` :17 | All three serve under `/v1/**`; a test asserts each route resolves and is authenticated; frontend `API_ENDPOINTS` updated in the same change |
-| `DR-05` | `PartyProfile.accessToken` has no expiry, revocation, or rotation — permanent unauthenticated access to case data | `entity/PartyProfile.java` :34 | Token carries `expiresAt` and `revokedAt`; rotation endpoint exists; token is masked in every response; expired/revoked tokens 403 |
+| `DR-04` ✅ | Three controllers mapped `@RequestMapping("/api…")` under `server.servlet.context-path=/api`, resolving to `/api/api/…`. **Verified 2026-12-23** | `AutomationController`, `PartyPortalController`, `WorkflowController`; `CaseRouteSecurityTest` | All three serve under `/v1/**`; a test asserts each route resolves and is authenticated; frontend `API_ENDPOINTS` updated in the same change |
+| `DR-05` ✅ | The party portal token had no expiry, revocation, or rotation. **Verified 2026-12-23** | `entity/PartyProfile.java`, `service/PartyPortalService.java`, `V10`; `PartyPortalServiceTest` | Token expires and can be revoked; issuing a link replaces the old one; only a hash is stored and no response after creation contains the token; expired/revoked tokens 403 |
 | `DR-08` | `spring.jpa.show-sql=true` and `format_sql=true` in the **main** profile — logs bound PII in every environment | `application.properties` :21-22 | Both `false` in the main profile; dev-only overrides live in `application-dev.properties` |
-| `DR-10` | Backend/MCP test coverage is 6 files for 37 services and 17 controllers; the Section 4.1 §9 test plan is unwritten | `backend/src/test` (2), `MCPServer/src/test` (4) | See [`qa/DR-10-test-foundation.md`](qa/DR-10-test-foundation.md) — a regression test per `BL-*` claim, per `F41-*` delivered item, and a failing-without-the-fix test per drift item |
+| `DR-10` | Backend/MCP test coverage is 9 files for 37 services and 17 controllers; the Section 4.1 §9 test plan is unwritten | `backend/src/test` (5), `MCPServer/src/test` (4) | See [`qa/DR-10-test-foundation.md`](qa/DR-10-test-foundation.md) — a regression test per `BL-*` claim, per `F41-*` delivered item, and a failing-without-the-fix test per drift item |
 | `DR-14` | **Zero frontend test files.** `DR-10` counted backend and MCP only, so this was invisible | `find frontend/src -name "*.spec.ts"` → 0 | Spec coverage for `api.service`, the auth guards, and the four forms-package components |
 
 ### 3.2 Medium severity
@@ -277,7 +277,7 @@ Priority and effort are the report's own. **`GAP-01` is `F41-*` above** and is n
 | `GAP-03` | 4.3 | Electronic signatures & retainer automation | P0 | M | ⬜ `OPEN` | retainer date + document path only |
 | `GAP-04` | 4.4 | Calendar, booking, deadline management | P1 | M | ⬜ `OPEN` | case deadline + `Reminder` entity only |
 | `GAP-05` | 4.5 | Unified communications & correspondence record | P1 | L | ⬜ `OPEN` | reminder drafting + SMTP config |
-| `GAP-06` | 4.6 | Secure full-service client & third-party portal | P1 | L | 🟡 `PARTIAL` | unauthenticated token portal (`PartyProfile`) + client checklist view; see `DR-05` |
+| `GAP-06` | 4.6 | Secure full-service client & third-party portal | P1 | L | 🟡 `PARTIAL` | expiring, revocable client and party links (`ClientPortalService`, `PartyPortalService`); no authenticated client account |
 | `GAP-07` | 4.7 | Production document management, OCR, evidence ops | P1 | L | 🟡 `PARTIAL` | upload, classification, expiry alerts; no OCR, no versions, no AV |
 | `GAP-08` | 4.8 | Tasks, workflow automation, team collaboration | P1 | L | ⬜ `OPEN` | checklist items + reminders only |
 | `GAP-09` | 4.9 | Rules, forms & immigration knowledge governance | P1 | M | 🟡 `PARTIAL` | `BL-06` for checklist templates; `FormMappingVersion` DRAFT→APPROVED→SUPERSEDED for forms. No two-person publication, no impact analysis, no rollback |

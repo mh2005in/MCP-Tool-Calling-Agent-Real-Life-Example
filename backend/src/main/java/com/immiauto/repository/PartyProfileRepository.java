@@ -12,5 +12,5 @@ import java.util.UUID;
 public interface PartyProfileRepository extends JpaRepository<PartyProfile, UUID> {
     List<PartyProfile> findByImmigrationCaseId(UUID caseId);
     List<PartyProfile> findByImmigrationCaseIdAndPartyType(UUID caseId, String partyType);
-    Optional<PartyProfile> findByAccessToken(String accessToken);
+    Optional<PartyProfile> findByPortalLinkTokenHash(String tokenHash);
 }

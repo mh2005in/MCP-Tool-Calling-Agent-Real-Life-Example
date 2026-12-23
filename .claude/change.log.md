@@ -18,6 +18,30 @@
 
 ## Unreleased
 
+### 2026-12-23 · `SECURITY` `FIX` · Client checklist needs a link, not a case ID
+
+**Requirements moved:** `GAP-06` stays `PARTIAL` (no authenticated client account yet).
+
+- **Exposure closed.** `GET /v1/checklist/client/{caseId}` returned the whole checklist, consultant review notes included, to anyone who knew a case ID. The route is removed. **Client links sent before this change stop working.**
+- **Client links.** Staff create, replace, and revoke one link per case from the Checklist tab, with the same rules as party links (`PortalLink`, `PORTAL_LINK_VALIDITY_DAYS`).
+- **Uploads.** Clients can now upload without a staff login, against an item or through the general drop zone. They cannot replace an accepted document. A failed upload no longer hides the checklist.
+- **Decision.** Consultant review notes are not sent to clients. The party portal still shows them.
+- **Residual risk.** Client and party links are still bearer credentials: anyone holding one has access until it expires or is revoked. There is no rate limiting (`SEC-06`) or malware scanning (`SEC-08`) on these public uploads. The authenticated portal (`GAP-06`) is the permanent answer.
+- **Database.** `V11` adds three columns to `immigration_cases`. **Apply it by hand to an existing database, after `V10`.**
+- **Tests.** `ClientPortalServiceTest`, plus client routes in `CaseRouteSecurityTest`.
+
+### 2026-12-23 · `SECURITY` `FIX` · Party portal links work for outside parties
+
+**Requirements moved:** `DR-04` → `VERIFIED`; `DR-05` → `VERIFIED`; `GAP-06` stays `PARTIAL`.
+
+- **Links.** Staff create, replace, and revoke a party's link from the Parties tab. A link lasts 30 days (`PORTAL_LINK_VALIDITY_DAYS`), is shown once, and is stored only as a SHA-256 hash. Unknown, expired, revoked, and switched-off links all get the same 403.
+- **Public surface.** Only `GET /v1/portal/{token}` and `POST /v1/portal/{token}/items/{itemId}/documents` work without a login. A party sees and uploads to only the checklist items for their role, and cannot replace an accepted document. An upload is now linked to its checklist item.
+- **Categories.** The role filter moved from the browser to `PartyPortalService` and now matches the seeded category names; sponsors previously matched none.
+- **Routing (`DR-04`).** The party, workflow, and automation controllers moved from `/api/api/…` to `/v1/…`. The party endpoints and three automation checks also gained the case-access check they lacked.
+- **Logs.** nginx no longer writes portal URLs to its access log, because the URL contains the link token.
+- **Database.** `V10` drops `party_profiles.access_token` and adds the hash, expiry, and revocation columns. **Apply it by hand to an existing database.** Links created before `V10` stop being valid.
+- **Tests.** `PartyPortalServiceTest` and `CaseRouteSecurityTest`. Surefire now sets `net.bytebuddy.experimental` so Mockito can mock classes on JDK 24.
+
 ### 2026-12-23 · `FIX` `DOCS` · UI design and wording pass
 
 **Requirements moved:** `DR-15` → `VERIFIED`; `F41-13` stays `PARTIAL` (entry point added; tabbed shell and status card remain); `DR-14` stays `OPEN` (first two frontend test files, utilities only).
