@@ -13,7 +13,7 @@ import java.util.Collection;
 import java.util.List;
 
 /**
- * Converts a Microsoft Entra token into Spring Security authorities.
+ * Converts a Keycloak token into Spring Security authorities.
  *
  * <p>App roles (claim {@code roles}) become {@code ROLE_*} authorities. Delegated OAuth
  * scopes are not used: this is a single first-party consultant portal, so authorization is

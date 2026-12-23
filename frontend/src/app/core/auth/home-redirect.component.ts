@@ -9,7 +9,7 @@ import { AuthService } from './auth.service';
 @Component({
   selector: 'app-home-redirect',
   standalone: true,
-  template: `<p style="padding:2rem;font-family:sans-serif">Loading your workspace…</p>`
+  template: `<p class="loading-page">Loading your workspace…</p>`
 })
 export class HomeRedirectComponent implements OnInit {
   private readonly auth = inject(AuthService);

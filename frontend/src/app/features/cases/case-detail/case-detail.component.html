@@ -10,6 +10,9 @@
     <p class="text-secondary">{{ caseData.clientName }} · {{ formatServiceType(caseData.serviceType) }}</p>
   </div>
   <div class="header-actions">
+    <a class="btn btn-primary" [routerLink]="['/consultant', consultantId, 'cases', caseData.id, 'forms-package']">
+      <span class="material-icons-outlined">folder_zip</span> Forms &amp; Package
+    </a>
     <select class="status-select" [(ngModel)]="newCaseStatus" (change)="updateStatus()">
       <option value="" disabled>Change Status</option>
       <option *ngFor="let s of caseStatuses" [value]="s">{{ formatEnum(s) }}</option>
@@ -54,7 +57,7 @@
         'badge-status-pending': caseData.engagementLetterStatus === 'DRAFT' || caseData.engagementLetterStatus === 'SENT',
         'badge-status-done': caseData.engagementLetterStatus === 'SIGNED',
         'badge-status-closed': caseData.engagementLetterStatus === 'EXPIRED'
-      }">{{ caseData.engagementLetterStatus || 'Not set' }}</span>
+      }">{{ formatEnum(caseData.engagementLetterStatus) || 'Not set' }}</span>
     </div>
     <div class="detail-row" *ngIf="caseData.retainerSignedDate">
       <span class="detail-label">Retainer Signed Date</span>
@@ -165,8 +168,8 @@
           <span class="item-desc" *ngIf="item.description">{{ item.description }}</span>
         </div>
         <div class="item-badges">
-          <span class="badge badge-sm" *ngIf="item.required" style="background:#fce8e8;color:#b33d3d;">Required</span>
-          <span class="badge badge-sm" *ngIf="item.conditional" style="background:#fdf6e3;color:#92400e;">Conditional</span>
+          <span class="badge badge-sm badge-danger" *ngIf="item.required">Required</span>
+          <span class="badge badge-sm badge-warning" *ngIf="item.conditional">Conditional</span>
         </div>
         <select class="status-select-sm" [(ngModel)]="item.status" (change)="updateItemStatus(item)">
           <option value="NOT_UPLOADED">Not Uploaded</option>
@@ -176,7 +179,10 @@
           <option value="REJECTED">Rejected</option>
           <option value="EXPIRED">Expired</option>
           <option value="TRANSLATION_REQUIRED">Translation Required</option>
-          <option value="CLIENT_ACTION_NEEDED">Client Action</option>
+          <option value="INCORRECT_DOCUMENT">Incorrect Document</option>
+          <option value="NOTARIZATION_REQUIRED">Notarization Required</option>
+          <option value="CLIENT_ACTION_NEEDED">Client Action Needed</option>
+          <option value="CONSULTANT_ACTION_NEEDED">Consultant Action Needed</option>
         </select>
         <button class="btn-icon-sm" (click)="deleteItem(item)" title="Remove">
           <span class="material-icons-outlined">delete_outline</span>
@@ -289,11 +295,11 @@
     <div class="reminder-item" *ngFor="let r of reminders">
       <div class="reminder-header">
         <span class="reminder-subject">{{ r.subject }}</span>
-        <span class="badge badge-sm" [ngClass]="reminderStatusClass(r.status)">{{ r.status }}</span>
+        <span class="badge badge-sm" [ngClass]="reminderStatusClass(r.status)">{{ formatEnum(r.status) }}</span>
       </div>
       <p class="reminder-body">{{ r.messageBody | slice:0:200 }}{{ r.messageBody.length > 200 ? '...' : '' }}</p>
       <div class="reminder-meta">
-        <span><span class="material-icons-outlined">{{ channelIcon(r.channel) }}</span> {{ r.channel }}</span>
+        <span><span class="material-icons-outlined">{{ channelIcon(r.channel) }}</span> {{ formatEnum(r.channel) }}</span>
         <span *ngIf="r.scheduledAt">Scheduled: {{ r.scheduledAt | date:'MMM d, h:mm a' }}</span>
       </div>
       <div class="reminder-actions" *ngIf="r.status === 'DRAFT'">
@@ -397,12 +403,12 @@
       </div>
       <div class="party-info">
         <span class="party-name">{{ p.fullName }}</span>
-        <span class="party-meta">{{ p.partyType }} · {{ p.email || 'No email' }}</span>
+        <span class="party-meta">{{ formatEnum(p.partyType) }} · {{ p.email || 'No email' }}</span>
         <span class="party-meta" *ngIf="p.relationship">{{ p.relationship }}</span>
       </div>
       <div class="party-badges">
-        <span class="badge badge-sm" *ngIf="p.portalEnabled" style="background:#e8f5e9;color:#2e7d32;">Portal Active</span>
-        <span class="badge badge-sm" *ngIf="!p.portalEnabled" style="background:#f1f1ef;color:#888;">No Portal</span>
+        <span class="badge badge-sm badge-success" *ngIf="p.portalEnabled">Portal Active</span>
+        <span class="badge badge-sm badge-neutral" *ngIf="!p.portalEnabled">No Portal</span>
       </div>
       <button class="btn-icon-sm" (click)="deleteParty(p.id)" title="Remove">
         <span class="material-icons-outlined">delete_outline</span>
@@ -429,10 +435,10 @@
         </div>
         <div class="alert-info">
           <span class="alert-desc">{{ a.documentDescription }}</span>
-          <span class="alert-meta">{{ a.alertType }} · Expires {{ a.expiryDate | date:'MMM d, yyyy' }} · {{ a.daysUntilExpiry }} days</span>
+          <span class="alert-meta">{{ formatEnum(a.alertType) }} · Expiry date {{ a.expiryDate | date:'MMM d, yyyy' }} · {{ formatDaysUntilExpiry(a.daysUntilExpiry) }}</span>
         </div>
         <button class="btn btn-secondary btn-sm" *ngIf="!a.acknowledged" (click)="acknowledgeAlert(a.id)">Acknowledge</button>
-        <span class="badge badge-sm" *ngIf="a.acknowledged" style="background:#e8f5e9;color:#2e7d32;">Acknowledged</span>
+        <span class="badge badge-sm badge-success" *ngIf="a.acknowledged">Acknowledged</span>
       </div>
     </div>
   </div>
@@ -448,7 +454,7 @@
         </div>
         <div class="alert-info">
           <span class="alert-desc">{{ issue.description }}</span>
-          <span class="alert-meta">{{ issue.type.replace('_', ' ') }}</span>
+          <span class="alert-meta">{{ formatEnum(issue.type) }}</span>
         </div>
       </div>
     </div>

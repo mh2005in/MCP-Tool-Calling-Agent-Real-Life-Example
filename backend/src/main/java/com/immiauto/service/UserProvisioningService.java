@@ -15,7 +15,7 @@ import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
 /**
- * Resolves a Microsoft Entra token into a local {@link AppUser}, creating the mapping on
+ * Resolves a Keycloak token into a local {@link AppUser}, creating the mapping on
  * first sign-in (just-in-time provisioning).
  *
  * <p>Provisioning resolves the consultant link from the user's email:

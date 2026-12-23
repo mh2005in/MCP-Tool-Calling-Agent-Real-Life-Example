@@ -108,12 +108,12 @@ folder and which root doc it updates. That obligation is what keeps this folder 
 | --- | --- |
 | Baseline | 🟢 All four P0 validation defects and all five Critical security findings genuinely fixed |
 | Biggest correction | 🔵 **Section 4.1 Milestone 5 is complete** — 9 items tracked as `OPEN` are delivered |
-| Biggest exposure | 🔴 **6 backend/MCP test files and 0 frontend** for 37 services, 17 controllers, 27 components (`DR-10`, `DR-14`) |
+| Biggest exposure | 🔴 **6 backend/MCP test files and 2 frontend** for 37 services, 17 controllers, 27 components (`DR-10`, `DR-14`) |
 | Nearest value | 🟡 Section 4.1 needs **5 items**, not 13 — `F41-01`, `F41-02`, `F41-12`, `F41-13`, `GAP-09` |
 | Hard blocker | ⛔ `F41-14` — needs a licensing decision (`D-1`), not engineering |
 | Open decisions | 5 of 6 open · `D-1`…`D-4`, `D-6`. `D-5` decided (Keycloak) |
 
-**74 requirements: 20 verified · 15 partial · 36 open · 1 blocked · 2 superseded.**
+**74 requirements: 21 verified · 15 partial · 35 open · 1 blocked · 2 superseded.**
 Evidence: [`progress/2026-08-24-verification-run.md`](progress/2026-08-24-verification-run.md).
 
 ---

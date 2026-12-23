@@ -8,12 +8,11 @@ import { AuthService } from './auth.service';
   selector: 'app-unauthorized',
   standalone: true,
   template: `
-    <div style="padding:3rem;font-family:sans-serif;max-width:560px;margin:0 auto;text-align:center">
-      <h2>Access not yet available</h2>
+    <div class="card notice-page">
+      <h1 class="page-title">Access not yet available</h1>
       <p>Your account is signed in but isn't linked to an active consultant workspace yet.
          Please contact your administrator.</p>
-      <button (click)="logout()"
-              style="margin-top:1rem;padding:.5rem 1rem;cursor:pointer">Sign out</button>
+      <button type="button" class="btn btn-primary mt-md" (click)="logout()">Sign out</button>
     </div>
   `
 })

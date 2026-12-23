@@ -1,11 +1,8 @@
-<div class="admin-container">
-  <div class="admin-header">
-    <div class="logo-section">
-      <span class="logo-icon">◈</span>
-      <div>
-        <span class="logo-text">ImmiAuto</span>
-        <span class="logo-sub">Admin Portal</span>
-      </div>
+<div>
+  <div class="page-header">
+    <div>
+      <h1 class="page-title">Manage Consultants</h1>
+      <p class="page-subtitle">Add consultants and control who can sign in</p>
     </div>
   </div>
 
@@ -32,7 +29,7 @@
             <div class="avatar">{{ getInitials(c.fullName) }}</div>
             <div class="card-info">
               <div class="card-name">
-                {{ c.fullName }}
+                <button type="button" class="card-select" [attr.aria-pressed]="selectedConsultant?.id === c.id">{{ c.fullName }}</button>
                 <span class="admin-badge" *ngIf="c.admin">Admin</span>
               </div>
               <div class="card-number" *ngIf="c.consultantNumber">{{ c.consultantNumber }}</div>
@@ -56,14 +53,10 @@
               {{ c.activeCaseCount }} active cases
             </span>
           </div>
-          <div style="margin-top:8px">
+          <div class="card-actions">
             <button type="button"
-                    (click)="$event.stopPropagation(); toggleActive(c)"
-                    style="display:inline-flex;align-items:center;gap:4px;font-size:.72rem;font-weight:600;
-                           padding:4px 10px;border-radius:6px;cursor:pointer;background:transparent;
-                           border:1px solid var(--color-border-light)"
-                    [style.color]="c.active ? 'var(--color-danger, #c0392b)' : 'var(--color-success, #1e7e34)'">
-              <span class="material-icons-outlined" style="font-size:15px">{{ c.active ? 'block' : 'check_circle' }}</span>
+                    (click)="$event.stopPropagation(); toggleActive(c)" class="btn btn-secondary btn-sm login-toggle" [class.disable]="c.active">
+              <span class="material-icons-outlined">{{ c.active ? 'block' : 'check_circle' }}</span>
               {{ c.active ? 'Disable login' : 'Enable login' }}
             </button>
           </div>
@@ -107,7 +100,7 @@
                    name="phone" placeholder="e.g. +1 (555) 123-4567">
           </div>
           <div class="form-group">
-            <label class="form-label">RCIC License #</label>
+            <label class="form-label">RCIC Licence #</label>
             <input class="form-input" type="text" [(ngModel)]="newConsultant.licenseNumber"
                    name="licenseNumber" placeholder="e.g. R000000">
           </div>

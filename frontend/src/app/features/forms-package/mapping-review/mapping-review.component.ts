@@ -3,6 +3,7 @@ import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
 import { ActivatedRoute, RouterLink } from '@angular/router';
 import { ApiService } from '../../../core/services/api.service';
+import { formatEnum } from '../../../core/util/label.util';
 import { ValidationReadinessComponent } from '../validation-readiness/validation-readiness.component';
 import { PackageApprovalComponent } from '../package-approval/package-approval.component';
 import {
@@ -42,6 +43,8 @@ export class MappingReviewComponent implements OnInit {
   loadingPreview = false;
   error = '';
   draftError = '';
+
+  readonly formatEnum = formatEnum;
 
   constructor(private route: ActivatedRoute, private api: ApiService) {}
 
@@ -167,12 +170,12 @@ export class MappingReviewComponent implements OnInit {
 
   draftStatusClass(status: string): string {
     switch (status) {
-      case 'APPROVED': return 'badge badge-ok';
-      case 'READY_FOR_APPROVAL': return 'badge badge-ok';
-      case 'DRAFT': return 'badge';
-      case 'VALIDATION_FAILED': return 'badge badge-error';
-      case 'SUPERSEDED': return 'badge badge-warn';
-      default: return 'badge';
+      case 'APPROVED': return 'badge badge-success';
+      case 'READY_FOR_APPROVAL': return 'badge badge-success';
+      case 'DRAFT': return 'badge badge-neutral';
+      case 'VALIDATION_FAILED': return 'badge badge-danger';
+      case 'SUPERSEDED': return 'badge badge-warning';
+      default: return 'badge badge-neutral';
     }
   }
 
@@ -189,12 +192,12 @@ export class MappingReviewComponent implements OnInit {
 
   statusClass(status: string): string {
     switch (status) {
-      case 'MAPPED': return 'badge badge-ok';
-      case 'REVIEW_REQUIRED': return 'badge badge-warn';
-      case 'UNSUPPORTED_TRANSFORM': return 'badge badge-warn';
-      case 'MISSING_VALUE': return 'badge badge-error';
-      case 'NO_SOURCE': return 'badge badge-error';
-      default: return 'badge';
+      case 'MAPPED': return 'badge badge-success';
+      case 'REVIEW_REQUIRED': return 'badge badge-warning';
+      case 'UNSUPPORTED_TRANSFORM': return 'badge badge-warning';
+      case 'MISSING_VALUE': return 'badge badge-danger';
+      case 'NO_SOURCE': return 'badge badge-danger';
+      default: return 'badge badge-neutral';
     }
   }
 

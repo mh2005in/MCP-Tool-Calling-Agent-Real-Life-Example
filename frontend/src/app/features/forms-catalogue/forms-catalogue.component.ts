@@ -2,6 +2,7 @@ import { Component, OnInit } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
 import { ApiService } from '../../core/services/api.service';
+import { formatEnum, formatServiceType } from '../../core/util/label.util';
 import {
   FormDefinition, FormFieldDefinition, FormInspectionResult, PackageProfileAdmin
 } from '../../core/models/form-automation.model';
@@ -30,6 +31,9 @@ export class FormsCatalogueComponent implements OnInit {
 
   showNewProfile = false;
   newProfile: Partial<PackageProfileAdmin> = { status: 'DRAFT' };
+
+  readonly formatEnum = formatEnum;
+  readonly formatServiceType = formatServiceType;
 
   constructor(private api: ApiService) {}
 
@@ -92,9 +96,9 @@ export class FormsCatalogueComponent implements OnInit {
   }
 
   fillClass(form: FormDefinition): string {
-    if (form.status === 'BLOCKED') return 'badge badge-error';
-    if (form.supportsFill) return 'badge badge-ok';
-    return 'badge badge-warn';
+    if (form.status === 'BLOCKED') return 'badge badge-danger';
+    if (form.supportsFill) return 'badge badge-success';
+    return 'badge badge-warning';
   }
 
   fillLabel(form: FormDefinition): string {

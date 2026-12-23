@@ -10,7 +10,7 @@ import org.springframework.security.oauth2.server.resource.authentication.JwtAut
 import org.springframework.stereotype.Component;
 
 /**
- * Resolves the {@link AppUser} backing the current Entra access token from the security context.
+ * Resolves the {@link AppUser} backing the current Keycloak access token from the security context.
  */
 @Component
 @RequiredArgsConstructor
@@ -28,6 +28,6 @@ public class CurrentUserProvider {
         if (authentication instanceof JwtAuthenticationToken jwtAuth) {
             return jwtAuth.getToken();
         }
-        throw new IllegalStateException("No authenticated Entra token in the security context");
+        throw new IllegalStateException("No authenticated Keycloak token in the security context");
     }
 }

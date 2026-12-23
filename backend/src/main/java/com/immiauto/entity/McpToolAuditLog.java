@@ -19,7 +19,7 @@ import java.util.UUID;
 @Builder
 public class McpToolAuditLog extends BaseEntity {
 
-    /** Entra subject (oid) of the user who invoked the tool. */
+    /** Keycloak subject (sub) of the user who invoked the tool. */
     @Column(name = "external_subject")
     private String externalSubject;
 

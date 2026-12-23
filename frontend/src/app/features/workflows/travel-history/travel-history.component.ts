@@ -2,6 +2,7 @@ import { Component, Input, OnInit } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
 import { ApiService } from '../../../core/services/api.service';
+import { formatEnum } from '../../../core/util/label.util';
 import { TravelHistoryEntry, PhysicalPresenceSummary } from '../../../core/models/workflow.model';
 
 @Component({
@@ -25,6 +26,8 @@ export class TravelHistoryComponent implements OnInit {
   form: Partial<TravelHistoryEntry> = this.emptyForm();
 
   purposeOptions = ['TOURISM', 'WORK', 'STUDY', 'FAMILY_VISIT', 'TRANSIT', 'RESIDENCE', 'OTHER'];
+
+  readonly formatEnum = formatEnum;
 
   constructor(private api: ApiService) {}
 

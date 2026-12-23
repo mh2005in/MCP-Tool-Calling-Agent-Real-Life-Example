@@ -17,7 +17,7 @@
 | --- | --- |
 | **Baseline health** | 🟢 **Strong.** All four P0 validation defects and all five Critical security findings from the signed-off audits are genuinely fixed in code. |
 | **Biggest correction this run** | 🔵 **Section 4.1 Milestone 5 is complete, not outstanding.** Nine items previously recorded `OPEN` are delivered. Package assembly, the approval gate, the zip, issue resolution, and secured download all exist. |
-| **Biggest exposure** | 🔴 **Test coverage — 6 backend/MCP files and 0 frontend files** for 37 services, 17 controllers, and 27 components. Every refactor from here is unverifiable, and the nine newly-confirmed `F41` items have no test proving they behave. |
+| **Biggest exposure** | 🔴 **Test coverage — 6 backend/MCP files and 2 frontend files** for 37 services, 17 controllers, and 27 components. Every refactor from here is unverifiable, and the nine newly-confirmed `F41` items have no test proving they behave. |
 | **Nearest value** | 🟡 **Section 4.1 needs five items, not thirteen** — `F41-01` classification, `F41-02` fallback, `F41-12` admin editors, `F41-13` workspace shell, and `GAP-09` governance. |
 | **Hard blocker** | ⛔ **`F41-14`** — filling real IRCC forms is proven impossible with PDFBox. Needs a licensing decision (`D-1`), not engineering. |
 | **Open decisions** | **5 open of 6** — `D-1`…`D-4`, `D-6`. `D-5` is decided. |
@@ -29,16 +29,16 @@
 | Group | Total | ✅ Verified | 🟡 Partial | ⬜ Open | ⛔ Blocked | ⏭ Superseded |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: |
 | `BL-*` Baseline | 12 | 11 | 1 | — | — | — |
-| `DR-*` Drift | 15 | — | — | 13 | — | 2 |
+| `DR-*` Drift | 15 | 1 | — | 12 | — | 2 |
 | `F41-*` Section 4.1 | 14 | 9 | 2 | 2 | 1 | — |
 | `SEC-*` Phase-4 hardening | 16 | — | 5 | 11 | — | — |
 | `GAP-*` Phase 5 domains | 17 | — | 7 | 10 | — | — |
-| **Total** | **74** | **20** | **15** | **36** | **1** | **2** |
+| **Total** | **74** | **21** | **15** | **35** | **1** | **2** |
 
 ```
-Verified  ████████████                               20  (27%)
+Verified  ████████████                               21  (28%)
 Partial   █████████                                  15  (20%)
-Open      ██████████████████████                     36  (49%)
+Open      ██████████████████████                     35  (47%)
 Blocked   ▌                                           1   (1%)
 Superseded█                                           2   (3%)
 ```
@@ -81,7 +81,7 @@ backlog document and reading `CasePackageService`.
 
 ---
 
-## 4. Drift (`DR-*`) — 13 open 🔴
+## 4. Drift (`DR-*`) — 12 open 🔴
 
 Ordered by severity. **This is Phase 0.5** and the cheapest work in the portfolio.
 Breakdown: [`plan/phase-0.5-drift.md`](plan/phase-0.5-drift.md).
@@ -92,7 +92,7 @@ Breakdown: [`plan/phase-0.5-drift.md`](plan/phase-0.5-drift.md).
 | `DR-05` | Party-portal `accessToken` never expires and cannot be revoked | 🔴 High | ⬜ `OPEN` | `entity/PartyProfile.java` :34 |
 | `DR-08` | `show-sql=true` + `format_sql=true` in the **main** profile — bound PII in logs everywhere | 🔴 High | ⬜ `OPEN` | `application.properties` :21-22 |
 | `DR-10` | **6 test files** (2 backend, 4 MCP) for 37 services and 17 controllers; Section 4.1 §9 test plan unwritten | 🔴 High | ⬜ `OPEN` | `backend/src/test`, `MCPServer/src/test` |
-| `DR-14` | **0 frontend test files** for 27 components and a 121-call API service | 🔴 High | ⬜ `OPEN` | `frontend/src` — **new 2026-08-24** |
+| `DR-14` | **2 frontend test files** (shared utilities only) for 27 components and a 121-call API service | 🔴 High | ⬜ `OPEN` | `frontend/src` — **new 2026-08-24** |
 | `DR-02` | PNP checklist templates near-empty — 3 seed references | 🟠 Med | ⬜ `OPEN` | `V2__seed_data.sql` |
 | `DR-03` | `length = 15` on 3 number columns — violates CLAUDE.md §7 | 🟠 Med | ⬜ `OPEN` | `Client` :25, `Consultant` :24, `ImmigrationCase` :26 |
 | `DR-06` | CORS defined twice — global config **and** 9 × `@CrossOrigin` | 🟠 Med | ⬜ `OPEN` | `CorsConfig` + 9 controllers |
@@ -100,7 +100,7 @@ Breakdown: [`plan/phase-0.5-drift.md`](plan/phase-0.5-drift.md).
 | `DR-09` | Insecure DB-password fallback active when `DB_PASSWORD` is unset | 🟠 Med | ⬜ `OPEN` | `application.properties` :15 |
 | `DR-13` | The same fallback is **also** in the dev profile — fixing `DR-09` alone leaves it live | 🟠 Med | ⬜ `OPEN` | `application-dev.properties` :5 — **new 2026-08-24** |
 | `DR-12` | Stale comment documents per-consultant MCP API keys that `V5` dropped | 🟡 Low | ⬜ `OPEN` | `application.properties` :68-70 — **new 2026-08-24** |
-| `DR-15` | Route comment claims `FormsPackageWorkspaceComponent` replaced the route; it does not exist | 🟡 Low | ⬜ `OPEN` | `app.routes.ts` — **new 2026-08-24** |
+| `DR-15` | Route comment claims `FormsPackageWorkspaceComponent` replaced the route; it does not exist | 🟡 Low | ✅ `VERIFIED` | Comment corrected in `app.routes.ts` — 2026-12-23 |
 | `DR-01` | `TriggerQuestion` entity specified but never built | — | ⏭ `SUPERSEDED` | Capability delivered as a flag + rule key — [ADR-003](design/ADR-003-trigger-question-as-flag.md) |
 | `DR-11` | Entra docs and runbooks contradict the Keycloak stack | — | ⏭ `SUPERSEDED` | Resolved by `D-5` — [ADR-001](design/ADR-001-keycloak-over-entra.md) |
 
@@ -131,7 +131,7 @@ Each was recorded `OPEN` on 2026-08-21. Each is in the code.
 | ID | Item | Status | What is actually missing |
 | --- | --- | --- | --- |
 | `F41-01` | Inspect + classify forms | 🟡 `PARTIAL` | Fields and `hasXfa` detection exist. **No four-way technology enum** (`STANDARD_ACROFORM`/`STATIC_XFA`/`DYNAMIC_XFA`/`NONE`); `supportsBarcode` is never set. → [`requirements/F41-01.md`](requirements/F41-01.md) |
-| `F41-13` | `FormsPackageWorkspaceComponent` | 🟡 `PARTIAL` | Functionality reachable — `MappingReviewComponent` embeds readiness + approval. Missing the tabbed shell, the case-detail entry point, and the status card. → [`requirements/F41-13.md`](requirements/F41-13.md) |
+| `F41-13` | `FormsPackageWorkspaceComponent` | 🟡 `PARTIAL` | Functionality reachable — `MappingReviewComponent` embeds readiness + approval. Case-detail entry point added 2026-12-23. Missing the tabbed shell and the status card. → [`requirements/F41-13.md`](requirements/F41-13.md) |
 | `F41-02` | Data-sheet fallback for `BLOCKED` forms | ⬜ `OPEN` | Nothing built. The zero-cost path, and permanent if `D-1` resolves against licensing |
 | `F41-12` | Admin editors (mapping version, package profile, create form) | ⬜ `OPEN` | **Backends exist.** This is Angular-only work |
 | `F41-14` | Automated XFA autofill | ⛔ `BLOCKED` | Needs `D-1` |
@@ -227,7 +227,7 @@ Counted 2026-08-24. **A count of zero is a finding.**
 | Rate-limiting implementations | **0** | — | 🔴 `SEC-06` |
 | Malware-scanning implementations | **0** | — | 🔴 `SEC-08` |
 | Backend + MCP test files | **6** | — | 🔴 `DR-10` |
-| **Frontend test files** | **0** | new | 🔴 `DR-14` — the single largest risk |
+| **Frontend test files** | **2** | new | 🔴 `DR-14` — the single largest risk |
 
 ---
 

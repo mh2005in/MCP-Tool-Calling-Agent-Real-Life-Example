@@ -13,7 +13,7 @@
       <div class="form-group">
         <label>Milestone Type *</label>
         <select [(ngModel)]="form.milestoneType">
-          <option *ngFor="let m of milestoneTypes" [value]="m">{{ formatMilestone(m) }}</option>
+          <option *ngFor="let m of milestoneTypes" [value]="m">{{ formatEnum(m) }}</option>
         </select>
       </div>
       <div class="form-group">
@@ -27,8 +27,8 @@
       <div class="form-group">
         <label>Evidence Category</label>
         <select [(ngModel)]="form.evidenceCategory">
-          <option value="">-- None --</option>
-          <option *ngFor="let c of evidenceCategories" [value]="c">{{ c.replace('_', ' ') }}</option>
+          <option value="">None</option>
+          <option *ngFor="let c of evidenceCategories" [value]="c">{{ formatEnum(c) }}</option>
         </select>
       </div>
       <div class="form-group">
@@ -55,10 +55,10 @@
       <div class="timeline-connector" *ngIf="!last"></div>
       <div class="timeline-content card">
         <div class="timeline-header">
-          <span class="milestone-type">{{ formatMilestone(e.milestoneType) }}</span>
+          <span class="milestone-type">{{ formatEnum(e.milestoneType) }}</span>
           <div class="timeline-actions">
-            <button class="btn-icon" (click)="openForm(e)"><span class="material-icons-outlined">edit</span></button>
-            <button class="btn-icon danger" (click)="deleteEntry(e.id!)"><span class="material-icons-outlined">delete</span></button>
+            <button class="btn-icon" (click)="openForm(e)" title="Edit"><span class="material-icons-outlined">edit</span></button>
+            <button class="btn-icon danger" (click)="deleteEntry(e.id!)" title="Delete"><span class="material-icons-outlined">delete</span></button>
           </div>
         </div>
         <span class="milestone-date">{{ e.milestoneDate | date:'mediumDate' }}</span>
@@ -66,7 +66,7 @@
         <p class="milestone-desc" *ngIf="e.description">{{ e.description }}</p>
         <div class="evidence-tag" *ngIf="e.evidenceCategory">
           <span class="material-icons-outlined">photo_library</span>
-          {{ e.evidenceCategory.replace('_', ' ') }} ({{ e.evidenceCount }} items)
+          {{ formatEnum(e.evidenceCategory) }} ({{ e.evidenceCount }} items)
         </div>
       </div>
     </div>

@@ -15,7 +15,7 @@
     <div class="sub-header">
       <span>{{ evidence.length }} advertisement(s) recorded</span>
       <button class="btn btn-primary btn-sm" (click)="showEvidenceForm = !showEvidenceForm">
-        <span class="material-icons-outlined">add</span> Add Ad
+        <span class="material-icons-outlined">add</span> Add Advertisement
       </button>
     </div>
 
@@ -24,7 +24,7 @@
         <div class="form-group">
           <label>Type <span class="required">*</span></label>
           <select [(ngModel)]="evidenceForm.evidenceType">
-            <option *ngFor="let t of evidenceTypes" [value]="t">{{ t.replace('_', ' ') }}</option>
+            <option *ngFor="let t of evidenceTypes" [value]="t">{{ formatEnum(t) }}</option>
           </select>
         </div>
         <div class="form-group">
@@ -66,12 +66,12 @@
         </thead>
         <tbody>
           <tr *ngFor="let e of evidence">
-            <td><span class="type-badge">{{ e.evidenceType.replace('_', ' ') }}</span></td>
+            <td><span class="type-badge">{{ formatEnum(e.evidenceType) }}</span></td>
             <td>{{ e.platform }}</td>
             <td>{{ e.postingDate | date:'mediumDate' }}</td>
             <td>{{ e.applicantsReceived }}</td>
             <td>{{ e.interviewsConducted }}</td>
-            <td><button class="btn-icon danger" (click)="deleteEvidence(e.id!)"><span class="material-icons-outlined">delete</span></button></td>
+            <td><button class="btn-icon danger" (click)="deleteEvidence(e.id!)" title="Delete advertisement"><span class="material-icons-outlined">delete</span></button></td>
           </tr>
         </tbody>
       </table>
@@ -96,11 +96,11 @@
         <div class="form-group">
           <label>Type</label>
           <select [(ngModel)]="candidateForm.candidateType">
-            <option *ngFor="let t of candidateTypes" [value]="t">{{ t }}</option>
+            <option *ngFor="let t of candidateTypes" [value]="t">{{ formatEnum(t) }}</option>
           </select>
         </div>
         <div class="form-group">
-          <label>Years Experience</label>
+          <label>Years of Experience</label>
           <input type="number" [(ngModel)]="candidateForm.yearsExperience" min="0" />
         </div>
         <div class="form-group">
@@ -110,8 +110,8 @@
         <div class="form-group">
           <label>Outcome</label>
           <select [(ngModel)]="candidateForm.outcome">
-            <option value="">-- Pending --</option>
-            <option *ngFor="let o of outcomeOptions" [value]="o">{{ o.replace('_', ' ') }}</option>
+            <option value="">Pending</option>
+            <option *ngFor="let o of outcomeOptions" [value]="o">{{ formatEnum(o) }}</option>
           </select>
         </div>
         <div class="form-group">
@@ -131,17 +131,17 @@
     <div class="data-table" *ngIf="candidates.length > 0">
       <table>
         <thead>
-          <tr><th>Name</th><th>Type</th><th>Exp</th><th>Education</th><th>Interviewed</th><th>Outcome</th><th></th></tr>
+          <tr><th>Name</th><th>Type</th><th>Experience</th><th>Education</th><th>Interviewed</th><th>Outcome</th><th></th></tr>
         </thead>
         <tbody>
           <tr *ngFor="let c of candidates" [class.foreign-row]="c.candidateType === 'FOREIGN'">
             <td>{{ c.candidateName }}</td>
-            <td><span class="type-badge" [class.foreign]="c.candidateType === 'FOREIGN'">{{ c.candidateType }}</span></td>
-            <td>{{ c.yearsExperience }}y</td>
+            <td><span class="type-badge" [class.foreign]="c.candidateType === 'FOREIGN'">{{ formatEnum(c.candidateType) }}</span></td>
+            <td>{{ c.yearsExperience }} yr</td>
             <td>{{ c.educationLevel }}</td>
             <td>{{ c.interviewed ? 'Yes' : 'No' }}</td>
-            <td>{{ c.outcome?.replace('_', ' ') || '—' }}</td>
-            <td><button class="btn-icon danger" (click)="deleteCandidate(c.id!)"><span class="material-icons-outlined">delete</span></button></td>
+            <td>{{ formatEnum(c.outcome) || '—' }}</td>
+            <td><button class="btn-icon danger" (click)="deleteCandidate(c.id!)" title="Delete candidate"><span class="material-icons-outlined">delete</span></button></td>
           </tr>
         </tbody>
       </table>

@@ -43,8 +43,8 @@ export const routes: Routes = [
     loadComponent: () => import('./features/cases/case-detail/case-detail.component').then(m => m.CaseDetailComponent)
   },
   {
-    // Section 4.1 - Forms & Package workspace (Milestone 2: mapping review).
-    // Replaced by the full FormsPackageWorkspaceComponent in Milestone 5.
+    // Section 4.1 - Forms & Package page: mapping review, which embeds readiness and approval.
+    // F41-13 will replace it with a tabbed workspace.
     path: 'consultant/:consultantId/cases/:id/forms-package',
     canActivate: [authGuard],
     loadComponent: () => import('./features/forms-package/mapping-review/mapping-review.component').then(m => m.MappingReviewComponent)

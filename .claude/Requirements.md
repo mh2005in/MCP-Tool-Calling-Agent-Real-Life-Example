@@ -20,7 +20,7 @@
 
 ## 0. Where the portfolio stands
 
-**74 requirements. 20 delivered, 15 partial, 36 open, 1 blocked, 2 superseded.**
+**74 requirements. 21 delivered, 15 partial, 35 open, 1 blocked, 2 superseded.**
 
 | Group | Meaning | Total | ✅ | 🟡 | ⬜ | ⛔ | ⏭ |
 | --- | --- | ---: | ---: | ---: | ---: | ---: | ---: |
@@ -42,7 +42,7 @@
 | ⏭ `SUPERSEDED` | No longer applicable; a decision replaced it | The decision is recorded in [change.log.md](change.log.md) and an ADR |
 
 > **`VERIFIED` means the code implements it, not that a test proves it.** With 6 backend/MCP tests and
-> zero frontend tests (`DR-10`, `DR-14`), code-reading is the strongest evidence available. That is the
+> two frontend test files (`DR-10`, `DR-14`), code-reading is the strongest evidence available. That is the
 > reason the test foundation gates everything downstream rather than being scheduled around.
 
 ---
@@ -142,7 +142,7 @@ Full breakdown: [`plan/phase-0.5-drift.md`](plan/phase-0.5-drift.md).
 | ID | Finding | Evidence | Acceptance |
 | --- | --- | --- | --- |
 | `DR-12` | `application.properties` :68-70 documents per-consultant MCP API keys (`format: mcp_<uuid>`). `V5__drop_consultant_mcp_api_key.sql` removed that column — the comment describes a schema that no longer exists | `application.properties` | Comment block removed |
-| `DR-15` | `app.routes.ts` claims the `forms-package` route was "Replaced by the full `FormsPackageWorkspaceComponent` in Milestone 5". That component does not exist | `frontend/src/app/app.routes.ts` | Resolved by `F41-13`, or the comment is corrected to describe what the route actually loads |
+| `DR-15` | `app.routes.ts` claims the `forms-package` route was "Replaced by the full `FormsPackageWorkspaceComponent` in Milestone 5". That component does not exist | `frontend/src/app/app.routes.ts` | ✅ Closed 2026-12-23 — the comment now describes what the route loads |
 
 ### 3.4 Closed
 

@@ -2,7 +2,6 @@
 .back-link { display: inline-flex; align-items: center; gap: 4px; font-size: 0.85rem;
   color: var(--color-text-secondary); margin-bottom: var(--space-sm); }
 .back-link .material-icons-outlined { font-size: 18px; }
-.page-header h1 { font-size: 1.6rem; font-weight: 700; }
 
 .form-layout { display: grid; grid-template-columns: 1fr 320px; gap: var(--space-lg); align-items: start; }
 @media (max-width: 900px) { .form-layout { grid-template-columns: 1fr; } }
@@ -23,7 +22,7 @@ select.form-control { cursor: pointer; }
 .client-search-wrapper { position: relative; }
 .client-dropdown { position: absolute; top: 100%; left: 0; right: 0; background: #fff; border: 1px solid var(--color-border);
   border-radius: var(--radius-sm); box-shadow: var(--shadow-md); z-index: 10; max-height: 200px; overflow-y: auto; }
-.client-option { padding: 10px 14px; cursor: pointer; display: flex; justify-content: space-between; align-items: center; }
+.client-option { width: 100%; border: none; background: none; color: inherit; text-align: left; padding: 10px 14px; cursor: pointer; display: flex; justify-content: space-between; align-items: center; }
 .client-option:hover { background: var(--color-surface-hover); }
 .client-name { font-weight: 600; font-size: 0.9rem; }
 .client-email { font-size: 0.8rem; color: var(--color-text-secondary); }

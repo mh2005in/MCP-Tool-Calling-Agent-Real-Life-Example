@@ -3,11 +3,11 @@
 
   <!-- Build / refresh -->
   <div class="build-row">
-    <button type="button" class="btn-primary" [disabled]="!packageProfileId || busy" (click)="buildPackage()" *ngIf="!pkg">
+    <button type="button" class="btn btn-primary btn-sm" [disabled]="!packageProfileId || busy" (click)="buildPackage()" *ngIf="!pkg">
       {{ busy ? 'Building…' : 'Build submission package' }}
     </button>
     <ng-container *ngIf="pkg">
-      <span [class]="statusClass(pkg.status)">{{ pkg.status }}</span>
+      <span [class]="statusClass(pkg.status)">{{ formatEnum(pkg.status) }}</span>
       <button type="button" class="btn-link" [disabled]="busy" (click)="refresh()">Refresh</button>
       <button type="button" class="btn-link" *ngIf="pkg.hasZip || pkg.status === 'APPROVED'" (click)="download()">Download ZIP</button>
     </ng-container>
@@ -26,10 +26,10 @@
             <td>{{ f.sortOrder }}</td>
             <td><span class="mono">{{ f.formCode }}</span> — {{ f.displayName }}</td>
             <td>{{ f.required ? 'Yes' : 'No' }}</td>
-            <td>{{ f.origin || '—' }}</td>
+            <td>{{ formatEnum(f.origin) || '—' }}</td>
             <td>
-              <span *ngIf="f.provided" class="badge badge-ok">{{ f.status }}</span>
-              <span *ngIf="!f.provided" class="badge badge-error">Missing</span>
+              <span *ngIf="f.provided" class="badge badge-success">{{ formatEnum(f.status) }}</span>
+              <span *ngIf="!f.provided" class="badge badge-danger">Missing</span>
             </td>
           </tr>
         </tbody>
@@ -45,8 +45,8 @@
             <td>{{ d.documentType || d.documentCategory }}</td>
             <td>{{ d.required ? 'Yes' : 'No' }}</td>
             <td>
-              <span *ngIf="d.present" class="badge badge-ok">{{ d.matchedCount }}</span>
-              <span *ngIf="!d.present" class="badge badge-error">Missing</span>
+              <span *ngIf="d.present" class="badge badge-success">{{ d.matchedCount }}</span>
+              <span *ngIf="!d.present" class="badge badge-danger">Missing</span>
             </td>
           </tr>
         </tbody>
@@ -58,19 +58,19 @@
       <h4>Blocking errors ({{ readiness.errorCount }})</h4>
       <ul class="issue-list">
         <li *ngFor="let i of errorIssues()">
-          <span class="badge badge-error">ERROR</span> {{ i.message }}
+          <span class="badge badge-danger">Error</span> {{ i.message }}
           <span class="mono code">{{ i.code }}</span>
         </li>
       </ul>
-      <p class="muted">Fix the underlying data (or generate/upload the missing form) and Refresh.</p>
+      <p class="text-muted">Fix the underlying data (or generate/upload the missing form) then select Refresh.</p>
     </div>
 
     <!-- Resolvable items -->
     <div *ngIf="resolvableIssues().length > 0" class="issues">
-      <h4>Items to acknowledge / resolve ({{ resolvableIssues().length }})</h4>
+      <h4>Items to resolve ({{ resolvableIssues().length }})</h4>
       <ul class="issue-list">
         <li *ngFor="let i of resolvableIssues()">
-          <span class="badge badge-warn">{{ i.severity }}</span> {{ i.message }}
+          <span class="badge badge-warning">{{ formatEnum(i.severity) }}</span> {{ i.message }}
           <button type="button" class="btn-link" (click)="resolve(i)">Mark resolved</button>
         </li>
       </ul>
@@ -81,19 +81,19 @@
       <h4>Approve package</h4>
       <label class="ack">
         <input type="checkbox" [(ngModel)]="acknowledged">
-        I acknowledge that official IRCC instructions and any manually-prepared/uploaded forms remain my responsibility, and I have reviewed all mapped values.
+        I acknowledge that official IRCC instructions and any manually prepared or uploaded forms remain my responsibility, and I have reviewed all mapped values.
       </label>
-      <textarea [(ngModel)]="approvalNotes" placeholder="Approval notes (optional)" rows="2"></textarea>
-      <button type="button" class="btn-primary" [disabled]="!canApprove()" (click)="approve()">
+      <textarea class="form-textarea" aria-label="Approval notes" [(ngModel)]="approvalNotes" placeholder="Approval notes (optional)" rows="2"></textarea>
+      <button type="button" class="btn btn-primary btn-sm" [disabled]="!canApprove()" (click)="approve()">
         Approve package
       </button>
-      <p *ngIf="pkg.approvalBlocked" class="muted">Approval is blocked while errors remain.</p>
+      <p *ngIf="pkg.approvalBlocked" class="text-muted">Approval is blocked while errors remain.</p>
     </div>
 
     <div class="approval approved" *ngIf="pkg.status === 'APPROVED'">
-      <span class="badge badge-ok">Approved</span>
-      by {{ pkg.approvedBy }} at {{ pkg.approvedAt }}.
-      <div *ngIf="pkg.packageSha256" class="mono muted">sha256: {{ pkg.packageSha256 }}</div>
+      <span class="badge badge-success">Approved</span>
+      by {{ pkg.approvedBy }} on {{ pkg.approvedAt | date:'MMM d, yyyy h:mm a' }}.
+      <div *ngIf="pkg.packageSha256" class="mono text-muted">SHA-256: {{ pkg.packageSha256 }}</div>
     </div>
   </ng-container>
 </div>

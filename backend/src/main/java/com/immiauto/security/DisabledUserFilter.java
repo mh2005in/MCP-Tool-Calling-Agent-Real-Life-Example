@@ -18,7 +18,7 @@ import java.io.IOException;
 
 /**
  * Blocks DISABLED users on every authenticated request, so disabling a consultant takes effect
- * immediately even while they still hold an unexpired token (Entra can't revoke the JWT mid-flight).
+ * immediately even while they still hold an unexpired token (a JWT can't be revoked mid-flight).
  *
  * <p>{@code GET /v1/me} is allowed through so the frontend can read the DISABLED status and route to
  * the unauthorized page cleanly. Lookups are by external subject (no provisioning side effects here).

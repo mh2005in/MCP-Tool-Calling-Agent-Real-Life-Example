@@ -69,7 +69,7 @@ public class SecurityConfig {
                 .requestMatchers("/swagger-ui/**", "/swagger-ui.html", "/v3/api-docs/**").permitAll()
                 // Public client-facing view (accessed via shared link, no login)
                 .requestMatchers("/v1/checklist/client/**").permitAll()
-                // Everything else (incl. /v1/mcp/** via MCP On-Behalf-Of tokens) requires a valid Entra token
+                // Everything else (incl. /v1/mcp/** calls from the MCP server) requires a valid Keycloak token
                 .requestMatchers("/v1/**").authenticated()
                 .anyRequest().authenticated()
             )

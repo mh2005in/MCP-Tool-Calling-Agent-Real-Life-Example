@@ -2,6 +2,7 @@ import { Component, Input, OnChanges, SimpleChanges } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
 import { ApiService } from '../../../core/services/api.service';
+import { formatEnum } from '../../../core/util/label.util';
 import { CasePackage, PackageIndex, PackageReadinessReport, ValidationIssue } from '../../../core/models/form-automation.model';
 
 /**
@@ -29,6 +30,8 @@ export class PackageApprovalComponent implements OnChanges {
   approvalNotes = '';
   busy = false;
   error = '';
+
+  readonly formatEnum = formatEnum;
 
   constructor(private api: ApiService) {}
 
@@ -125,10 +128,10 @@ export class PackageApprovalComponent implements OnChanges {
 
   statusClass(status: string): string {
     switch (status) {
-      case 'APPROVED': return 'badge badge-ok';
-      case 'READY_FOR_APPROVAL': return 'badge badge-ok';
-      case 'VALIDATION_FAILED': return 'badge badge-error';
-      default: return 'badge';
+      case 'APPROVED': return 'badge badge-success';
+      case 'READY_FOR_APPROVAL': return 'badge badge-success';
+      case 'VALIDATION_FAILED': return 'badge badge-danger';
+      default: return 'badge badge-neutral';
     }
   }
 }

@@ -1,36 +1,7 @@
-.admin-container {
-  min-height: 100vh;
-  background: var(--color-bg);
-  display: flex;
-  flex-direction: column;
-}
-
-.admin-header {
-  background: var(--color-text);
-  color: #fff;
-  padding: var(--space-lg) var(--space-2xl);
-  box-shadow: var(--shadow-md);
-}
-
-.logo-section {
-  display: flex;
-  align-items: center;
-  gap: var(--space-sm);
-}
-
-.logo-icon { font-size: 1.8rem; color: #8bc68e; }
-.logo-text { font-weight: 700; font-size: 1.2rem; display: block; line-height: 1.2; }
-.logo-sub { font-size: 0.72rem; color: rgba(255,255,255,0.5); text-transform: uppercase; letter-spacing: 0.5px; }
-
 .admin-body {
-  flex: 1;
   display: grid;
   grid-template-columns: 1fr 400px;
   gap: var(--space-lg);
-  padding: var(--space-xl) var(--space-2xl);
-  max-width: 1400px;
-  width: 100%;
-  margin: 0 auto;
 }
 
 .panel {
@@ -121,6 +92,12 @@
   font-size: 0.82rem; font-weight: 700;
   flex-shrink: 0;
 }
+
+.card-select { border: none; background: none; padding: 0; font-weight: 600; color: inherit; text-align: left; cursor: pointer; }
+.card-actions { margin-top: var(--space-sm); }
+.login-toggle { color: var(--color-success); }
+.login-toggle.disable { color: var(--color-danger); }
+.login-toggle .material-icons-outlined { font-size: 16px; }
 
 .card-info { flex: 1; min-width: 0; }
 .card-name { font-weight: 600; font-size: 0.95rem; }
@@ -233,3 +210,5 @@
 .empty-icon { font-size: 48px; color: var(--color-text-muted); margin-bottom: var(--space-sm); display: block; }
 .empty-state p { color: var(--color-text-secondary); font-size: 0.9rem; }
 .loading-state { text-align: center; padding: var(--space-2xl); color: var(--color-text-secondary); }
+
+@media (max-width: 1100px) { .admin-body { grid-template-columns: 1fr; } }

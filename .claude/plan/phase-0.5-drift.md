@@ -24,7 +24,7 @@ files would mean four rebuild-and-verify cycles for one edit's worth of change.
 | 5 | `DR-07` | **Pagination** — `Pageable` on every list and search endpoint, bounded default page size, SPA paginates | 2 | `backend-feature`, `frontend-feature` | ⬜ |
 | 6 | `DR-02` | **PNP seed parity** — PNP checklist templates seeded to match the other ten types, each with `sourceUrl` and `lastReviewedDate` | — | `db-migration` | ⬜ |
 | 7 | `DR-10`, `DR-14` | **Test foundation** — the largest item in the phase. See [`../qa/DR-10-test-foundation.md`](../qa/DR-10-test-foundation.md) | runs alongside 1–6 | `test-author` | ⬜ |
-| 8 | `DR-15` | **Stale route comment** — resolved by `F41-13`, or corrected in place if `F41-13` has not landed | — | `frontend-feature` | ⬜ |
+| 8 | `DR-15` | **Stale route comment** — resolved by `F41-13`, or corrected in place if `F41-13` has not landed. Corrected in place 2026-12-23 | — | `frontend-feature` | ✅ |
 
 ### Suggested week map
 
